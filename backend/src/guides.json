@@ -1,0 +1,162 @@
+{
+  "laptop_ram_upgrade": {
+    "deviceName": "HP Pavilion 15",
+    "deviceType": "Laptop",
+    "steps": [
+      {
+        "stepIndex": 1,
+        "stepTitle": "Confirm that your exact HP Pavilion model supports replaceable RAM, then shut it down, unplug the charger, and open the cover using its service guide.",
+        "safetyRisk": "medium",
+        "warningText": "Disconnect external power before opening the case. Use the service guide for your full model number."
+      },
+      {
+        "stepIndex": 2,
+        "stepTitle": "Disconnect the battery safety connector to prevent short circuits.",
+        "safetyRisk": "high",
+        "warningText": "With the charger unplugged, follow the service guide to disconnect the internal battery before handling memory."
+      },
+      {
+        "stepIndex": 3,
+        "stepTitle": "Open the metal retaining clips on the sides of the active RAM module.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 4,
+        "stepTitle": "Install the compatible RAM module and confirm the retaining clips are seated.",
+        "safetyRisk": "medium",
+        "warningText": "STATIC CHARGE: Touch a grounded metal object before inserting the memory module. Do not touch the gold pins."
+      },
+      {
+        "stepIndex": 5,
+        "stepTitle": "Reassemble according to the service guide, start the laptop, and confirm that the installed memory is recognized.",
+        "safetyRisk": "safe"
+      }
+    ],
+    "chatContext": "HP Pavilion models can use different memory types and layouts. Ask for the complete model and check its service guide before recommending parts or disassembly."
+  },
+  "ssd_installation": {
+    "deviceName": "Dell Inspiron Desktop",
+    "deviceType": "PC",
+    "steps": [
+      {
+        "stepIndex": 1,
+        "stepTitle": "Confirm your Inspiron model supports the drive, back up your files, then shut down, unplug, and open the case as shown in Dell’s service guide.",
+        "safetyRisk": "medium",
+        "warningText": "Disconnect external power before opening the case. Keep the power supply enclosure closed."
+      },
+      {
+        "stepIndex": 2,
+        "stepTitle": "Locate the storage slot using the service guide and check the supported drive interface and size.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 3,
+        "stepTitle": "Remove the M.2 retaining screw from the motherboard standoff.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 4,
+        "stepTitle": "Slide the M.2 SSD into the socket and secure it with the standoff screw.",
+        "safetyRisk": "medium",
+        "warningText": "STATIC CHARGE: Work on a clean surface. Do not drag the desktop casing. Slide the SSD flat at a slight angle and tighten the screw gently."
+      },
+      {
+        "stepIndex": 5,
+        "stepTitle": "Close the case, reconnect power, and confirm the system recognizes the new drive.",
+        "safetyRisk": "safe"
+      }
+    ],
+    "chatContext": "Use the exact Dell Inspiron model and service manual to verify M.2 slot position, supported interfaces, and mounting details."
+  },
+  "laptop_not_booting": {
+    "deviceName": "MacBook Air 13\" (Intel)",
+    "deviceType": "Laptop",
+    "steps": [
+      {
+        "stepIndex": 1,
+        "stepTitle": "Check the power outlet, compatible charger and cable, then disconnect accessories.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 2,
+        "stepTitle": "Follow the power button checks in Apple’s troubleshooting guide.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 3,
+        "stepTitle": "If the Mac is Intel-based, find Apple’s SMC reset instructions for this exact model.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 4,
+        "stepTitle": "If the Mac still does not turn on, record what you observed and arrange service.",
+        "safetyRisk": "safe"
+      }
+    ],
+    "chatContext": "Use Apple’s current no-power troubleshooting instructions and exact Mac model. SMC reset is applicable to Intel-based Macs only and the procedure depends on model.",
+    "reference": "https://support.apple.com/en-us/102623"
+  },
+  "broken_charging_port": {
+    "deviceName": "Samsung Galaxy S21",
+    "deviceType": "Smartphone",
+    "steps": [
+      {
+        "stepIndex": 1,
+        "stepTitle": "Check the cable, charger, and visible port first. Verify the exact Galaxy S21 model and obtain its service procedure before opening the phone.",
+        "safetyRisk": "high",
+        "warningText": "Stop if the battery looks swollen or damaged. Internal work requires the tools and precautions in the model-specific service procedure."
+      },
+      {
+        "stepIndex": 2,
+        "stepTitle": "Power off, unplug, and follow the model-specific procedure for opening the phone.",
+        "safetyRisk": "medium",
+        "warningText": "GLASS SPLINTERS: If the back glass is cracked, cover it with clear packing tape first before applying the suction cup."
+      },
+      {
+        "stepIndex": 3,
+        "stepTitle": "Follow the service procedure to disconnect the battery before work on internal boards.",
+        "safetyRisk": "medium",
+        "warningText": "Do not pry against the battery or use a damaged battery."
+      },
+      {
+        "stepIndex": 4,
+        "stepTitle": "Locate the charging board and check the part number against your model.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 5,
+        "stepTitle": "Follow the model-specific replacement and reassembly procedure, then test charging.",
+        "safetyRisk": "high",
+        "warningText": "Stop if the replacement part or cable layout differs from the service procedure."
+      }
+    ],
+    "chatContext": "Prioritize external charging checks. Ask for the exact Galaxy S21 model and refer internal work to the model-specific service guide or a qualified repair technician."
+  },
+  "wifi_adapter_issue": {
+    "deviceName": "Linksys AC1900 Router",
+    "deviceType": "Router",
+    "steps": [
+      {
+        "stepIndex": 1,
+        "stepTitle": "Confirm the exact router model and check for a Wi-Fi issue using its normal settings and a known-good client.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 2,
+        "stepTitle": "Check the external antenna connections and look for visible damage.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 3,
+        "stepTitle": "Verify whether the manufacturer provides a service procedure for the hardware revision.",
+        "safetyRisk": "safe"
+      },
+      {
+        "stepIndex": 4,
+        "stepTitle": "If an internal fault remains, record the findings and arrange repair.",
+        "safetyRisk": "safe"
+      }
+    ],
+    "chatContext": "Prefer external checks, the router status page, and the manufacturer’s troubleshooting guidance before considering internal work."
+  }
+}

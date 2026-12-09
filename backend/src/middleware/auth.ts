@@ -1,41 +1,33 @@
-import { Request, Response, NextFunction } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
+import { isValidObjectId } from 'mongoose';
+import { config } from '../config/env';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'repair-ai-copilot-jwt-super-secret-key-1337';
+export const sessionCookie = 'repair_session';
+export const sessionAge = 7 * 24 * 60 * 60;
+export const cookieOptions = {
+  httpOnly: true,
+  secure: config.production && process.env.ALLOW_INSECURE_HTTP !== 'true',
+  sameSite: 'strict' as const,
+  path: '/',
+};
 
 export interface AuthenticatedRequest extends Request {
-  user?: {
-    id: string;
-    email: string;
-  };
+  user?: { id: string };
 }
 
-export const authMiddleware = (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ message: 'Authorization token is missing or malformed' });
-  }
-
-  const token = authHeader.split(' ')[1];
-
-  // Fallback check for demo mode - accept a bypass token
-  if (token === 'demo-token-12345') {
-    req.user = {
-      id: 'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d',
-      email: 'demo.user@repairai.io'
-    };
-    return next();
-  }
-
+export function authMiddleware(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  const token = req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1]
+    || req.headers.cookie?.match(/(?:^|;\s*)repair_session=([^;]+)/)?.[1];
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as { id: string; email: string };
-    req.user = {
-      id: decoded.id,
-      email: decoded.email
-    };
+    if (!token) throw new Error();
+    const claims = jwt.verify(token, config.jwtSecret!, { algorithms: ['HS256'] });
+    if (typeof claims === 'string' || typeof claims.id !== 'string' || !isValidObjectId(claims.id)) {
+      throw new Error();
+    }
+    req.user = { id: claims.id };
     next();
-  } catch (error) {
-    return res.status(401).json({ message: 'Invalid or expired authentication token' });
+  } catch {
+    res.status(401).json({ message: 'Please sign in to continue.' });
   }
-};
+}

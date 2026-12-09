@@ -1,25 +1,11 @@
 import type { Metadata } from 'next';
-import { Inter, Outfit } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import CircuitBackground from '@/components/CircuitBackground';
 
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
-const outfit = Outfit({
-  variable: '--font-outfit',
-  subsets: ['latin'],
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
   title: 'RepairAI Copilot - AI-Powered Live Device Repair Assistant',
-  description: 'Get real-time AI guidance for diagnosing and repairing electronics through your camera. Verify steps, identify components, and troubleshoot with a persistent chat copilot.',
-  viewport: 'width=device-width, initial-scale=1.0',
+  description: 'Identify electronics from a camera snapshot, follow repair checklists, and save your progress.',
 };
 
 export default function RootLayout({
@@ -30,7 +16,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col relative text-gray-200">
         {/* Animated circuit background behind all pages */}

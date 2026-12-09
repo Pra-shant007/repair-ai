@@ -1,19 +1,11 @@
-import { Router } from 'express';
-import { detectComponents, verifyStep, queryAssistant } from '../controllers/aiController';
+import { json, Router } from 'express';
+import { detectDeviceFromFrame, verifyStep, queryAssistant } from '../controllers/aiController';
 import { authMiddleware } from '../middleware/auth';
+import { rateLimit } from '../middleware/http';
 
 const router = Router();
-
-// Allow optional auth to support guest scan test runs
-const optionalAuth = (req: any, res: any, next: any) => {
-  if (req.headers.authorization) {
-    return authMiddleware(req, res, next);
-  }
-  next();
-};
-
-router.post('/detect', optionalAuth as any, detectComponents as any);
-router.post('/verify', optionalAuth as any, verifyStep as any);
-router.post('/chat', optionalAuth as any, queryAssistant as any);
-
+router.use(authMiddleware, rateLimit(15, 60_000));
+router.post('/detect-device', json({ limit: '1400kb' }), detectDeviceFromFrame);
+router.post('/verify', json({ limit: '1400kb' }), verifyStep);
+router.post('/chat', json({ limit: '80kb' }), queryAssistant);
 export default router;

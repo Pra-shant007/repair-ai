@@ -1,15 +1,12 @@
-import { Router } from 'express';
-import { getDashboardStats, startRepair, updateRepairStep, saveDiagnosticReport } from '../controllers/repairController';
+import { json, Router } from 'express';
+import { getDashboardStats, getRepair, startRepair, updateRepairStep } from '../controllers/repairController';
 import { authMiddleware } from '../middleware/auth';
+import { rateLimit } from '../middleware/http';
 
 const router = Router();
-
-// Secure all repair endpoints
-router.use(authMiddleware as any);
-
-router.get('/stats', getDashboardStats as any);
-router.post('/start', startRepair as any);
-router.patch('/:repairId/step', updateRepairStep as any);
-router.post('/report', saveDiagnosticReport as any);
-
+router.use(authMiddleware, rateLimit(120, 60_000), json({ limit: '4kb' }));
+router.get('/stats', getDashboardStats);
+router.post('/start', startRepair);
+router.get('/:repairId', getRepair);
+router.patch('/:repairId/step', updateRepairStep);
 export default router;

@@ -1,204 +1,100 @@
+import { createHash } from 'node:crypto';
 import { Response } from 'express';
+import { isValidObjectId, Types } from 'mongoose';
+import { getGuide } from '../guides';
 import { AuthenticatedRequest } from '../middleware/auth';
-import { isUsingMockDB, mockDB } from '../config/db';
+import { matchingGuides } from '../catalog';
 import Repair from '../models/Repair';
-import Report from '../models/Report';
 import Diagnostic from '../models/Diagnostic';
 
-// Get Dashboard Statistics
-export const getDashboardStats = async (req: AuthenticatedRequest, res: Response) => {
-  const userId = req.user?.id;
+export async function getDashboardStats(req: AuthenticatedRequest, res: Response) {
+  const userId = req.user!.id;
+  const scans = { userId, source: 'camera' };
+  const [repairsCompleted, activeRepairs, diagnosticsCount, history, diagnostics] = await Promise.all([
+    Repair.countDocuments({ userId, status: 'completed' }),
+    Repair.countDocuments({ userId, status: 'in_progress' }),
+    Diagnostic.countDocuments(scans),
+    Repair.find({ userId }).select('deviceName scenarioId currentStep totalSteps status updatedAt').sort({ updatedAt: -1 }).limit(50).lean(),
+    Diagnostic.find(scans).select('deviceName deviceType createdAt').sort({ createdAt: -1 }).limit(50).lean(),
+  ]);
+  return res.json({ repairsCompleted, activeRepairs, diagnosticsCount, history, diagnostics });
+}
 
-  if (!userId) {
-    return res.status(401).json({ message: 'Unauthorized' });
+export async function startRepair(req: AuthenticatedRequest, res: Response) {
+  const { scenarioId, requestId, diagnosticId } = req.body ?? {};
+  const guide = getGuide(scenarioId);
+  if (!guide || typeof requestId !== 'string' || !/^[0-9a-f-]{36}$/i.test(requestId)) {
+    return res.status(400).json({ message: 'Provide a valid guide and repair request ID.' });
   }
-
-  try {
-    let diagnosticsList: any[] = [];
-    let repairsList: any[] = [];
-
-    if (isUsingMockDB) {
-      diagnosticsList = mockDB.diagnostics.filter(d => d.userId === userId);
-      repairsList = mockDB.repairs.filter(r => r.userId === userId);
-    } else {
-      diagnosticsList = await Diagnostic.find({ userId }).sort({ createdAt: -1 });
-      repairsList = await Repair.find({ userId }).sort({ updatedAt: -1 });
+  const userId = req.user!.id;
+  let scan = null;
+  if (diagnosticId !== undefined) {
+    if (typeof diagnosticId !== 'string' || !isValidObjectId(diagnosticId)) return res.status(400).json({ message: 'Invalid scan.' });
+    scan = await Diagnostic.findOne({ _id: diagnosticId, userId, source: 'camera' }).lean();
+    if (!scan) return res.status(404).json({ message: 'Scan not found.' });
+    if (!matchingGuides(scan.deviceName, scan.deviceType).includes(scenarioId)) {
+      return res.status(400).json({ message: 'Choose a guide for this device.' });
     }
-
-    const completedRepairs = repairsList.filter(r => r.status === 'completed').length;
-    const activeRepairs = repairsList.filter(r => r.status === 'in_progress').length;
-
-    // Calculate dynamic health score: based on percentage of completed repairs and success rates
-    let totalScore = 95; // Default healthy baseline
-    if (repairsList.length > 0) {
-      const successCount = repairsList.filter(r => r.status === 'completed').length;
-      totalScore = Math.round((successCount / repairsList.length) * 30 + 70); // 70-100 range
-    }
-
-    return res.status(200).json({
-      repairsCompleted: completedRepairs,
-      activeRepairs,
-      deviceHealthScore: totalScore,
-      diagnosticsCount: diagnosticsList.length,
-      history: repairsList,
-      diagnostics: diagnosticsList
-    });
-  } catch (error) {
-    return res.status(500).json({ message: 'Failed to retrieve stats', error: (error as Error).message });
   }
-};
+  const id = new Types.ObjectId(createHash('sha256').update(`${userId}:${scenarioId}:${requestId}${scan ? ":" + scan._id : ""}`).digest('hex').slice(0, 24));
+  const session = await Repair.findOneAndUpdate(
+    { _id: id, userId },
+    { $setOnInsert: {
+      scenarioId,
+      diagnosisId: scan?._id,
+      deviceName: scan?.deviceName ?? guide.deviceName,
+      deviceType: scan?.deviceType ?? guide.deviceType,
+      currentStep: 0,
+      totalSteps: guide.steps.length,
+      status: 'in_progress',
+      steps: guide.steps.map(step => ({ ...step, isCompleted: false })),
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    } },
+    { upsert: true, new: true, runValidators: true, timestamps: false }
+  );
+  return res.status(201).json(session);
+}
 
-// Start a new Repair session
-export const startRepair = async (req: AuthenticatedRequest, res: Response) => {
-  const userId = req.user?.id;
-  const { diagnosticId, scenarioId, deviceName, deviceType, steps } = req.body;
+export async function getRepair(req: AuthenticatedRequest, res: Response) {
+  const repair = isValidObjectId(req.params.repairId)
+    ? await Repair.findOne({ _id: req.params.repairId, userId: req.user!.id }).lean()
+    : null;
+  if (!repair) return res.status(404).json({ message: 'Repair session not found.' });
+  return res.json(repair);
+}
 
-  if (!userId || !deviceName || !deviceType || !scenarioId || !steps) {
-    return res.status(400).json({ message: 'Missing required fields to start repair' });
-  }
-
-  try {
-    const formattedSteps = steps.map((s: any) => ({
-      stepIndex: s.stepIndex,
-      stepTitle: s.stepTitle,
-      safetyRisk: s.safetyRisk || 'safe',
-      isCompleted: false
-    }));
-
-    let newRepair: any;
-
-    if (isUsingMockDB) {
-      newRepair = {
-        _id: `r-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-        userId,
-        diagnosisId: diagnosticId || null,
-        deviceName,
-        deviceType,
-        scenarioId,
-        currentStep: 0,
-        totalSteps: formattedSteps.length,
-        status: 'in_progress',
-        steps: formattedSteps,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      };
-      mockDB.repairs.push(newRepair);
-    } else {
-      newRepair = new Repair({
-        userId,
-        diagnosisId: diagnosticId || undefined,
-        deviceName,
-        deviceType,
-        scenarioId,
-        currentStep: 0,
-        totalSteps: formattedSteps.length,
-        status: 'in_progress',
-        steps: formattedSteps
-      });
-      await newRepair.save();
-    }
-
-    return res.status(201).json(newRepair);
-  } catch (error) {
-    return res.status(500).json({ message: 'Failed to create repair tracking session', error: (error as Error).message });
-  }
-};
-
-// Update Step Status
-export const updateRepairStep = async (req: AuthenticatedRequest, res: Response) => {
+export async function updateRepairStep(req: AuthenticatedRequest, res: Response) {
   const { repairId } = req.params;
-  const { stepIndex, isCompleted } = req.body;
-
-  if (stepIndex === undefined || isCompleted === undefined) {
-    return res.status(400).json({ message: 'Missing stepIndex or isCompleted value' });
+  const { stepIndex, safetyAcknowledged } = req.body ?? {};
+  if (!isValidObjectId(repairId) || !Number.isInteger(stepIndex) || stepIndex < 1) {
+    return res.status(400).json({ message: 'Invalid repair or step.' });
   }
-
-  try {
-    let repair: any = null;
-
-    if (isUsingMockDB) {
-      repair = mockDB.repairs.find(r => r._id === repairId);
-      if (repair) {
-        const step = repair.steps.find((s: any) => s.stepIndex === stepIndex);
-        if (step) {
-          step.isCompleted = isCompleted;
-          step.completedAt = isCompleted ? new Date() : undefined;
-        }
-
-        // Auto-increment current step index if this is completed
-        const completedCount = repair.steps.filter((s: any) => s.isCompleted).length;
-        repair.currentStep = completedCount;
-
-        if (completedCount === repair.totalSteps) {
-          repair.status = 'completed';
-        } else {
-          repair.status = 'in_progress';
-        }
-        repair.updatedAt = new Date();
-      }
-    } else {
-      repair = await Repair.findById(repairId);
-      if (repair) {
-        const step = repair.steps.find((s: any) => s.stepIndex === stepIndex);
-        if (step) {
-          step.isCompleted = isCompleted;
-          step.completedAt = isCompleted ? new Date() : undefined;
-        }
-
-        const completedCount = repair.steps.filter((s: any) => s.isCompleted).length;
-        repair.currentStep = completedCount;
-
-        if (completedCount === repair.totalSteps) {
-          repair.status = 'completed';
-        } else {
-          repair.status = 'in_progress';
-        }
-        await repair.save();
-      }
-    }
-
-    if (!repair) {
-      return res.status(404).json({ message: 'Repair session not found' });
-    }
-
-    return res.status(200).json(repair);
-  } catch (error) {
-    return res.status(500).json({ message: 'Failed to update repair step', error: (error as Error).message });
+  const owner = { _id: repairId, userId: req.user!.id };
+  const repair = await Repair.findOne(owner).lean();
+  if (!repair) return res.status(404).json({ message: 'Repair session not found.' });
+  const step = repair.steps.find(step => step.stepIndex === stepIndex);
+  if (!step) return res.status(404).json({ message: 'Step not found.' });
+  if (step.isCompleted) return res.json(repair);
+  if (step.safetyRisk !== 'safe' && safetyAcknowledged !== true) {
+    return res.status(400).json({ message: 'Acknowledge the safety precautions first.' });
   }
-};
-
-// Generate Diagnostic Report
-export const saveDiagnosticReport = async (req: AuthenticatedRequest, res: Response) => {
-  const userId = req.user?.id;
-  const { diagnosisId, pdfUrl } = req.body;
-
-  if (!userId || !diagnosisId || !pdfUrl) {
-    return res.status(400).json({ message: 'Missing diagnosisId or pdfUrl' });
+  if (repair.steps.some(previous => previous.stepIndex < stepIndex && !previous.isCompleted)) {
+    return res.status(409).json({ message: 'Complete the earlier steps first.' });
   }
-
-  try {
-    let newReport: any;
-
-    if (isUsingMockDB) {
-      newReport = {
-        _id: `rep-${Date.now()}`,
-        userId,
-        diagnosisId,
-        pdfUrl,
-        createdAt: new Date()
-      };
-      mockDB.reports.push(newReport);
-    } else {
-      newReport = new Report({
-        userId,
-        diagnosisId,
-        pdfUrl
-      });
-      await newReport.save();
-    }
-
-    return res.status(201).json({ message: 'Report link saved successfully', report: newReport });
-  } catch (error) {
-    return res.status(500).json({ message: 'Failed to save report', error: (error as Error).message });
-  }
-};
+  const currentStep = repair.steps.filter(step => step.isCompleted).length + 1;
+  const updated = await Repair.findOneAndUpdate(
+    { ...owner, currentStep: repair.currentStep, steps: { $elemMatch: { stepIndex, isCompleted: false } } },
+    { $set: {
+      'steps.$.isCompleted': true,
+      'steps.$.completedAt': new Date(),
+      currentStep,
+      status: currentStep === repair.steps.length ? 'completed' : 'in_progress',
+    } },
+    { new: true }
+  ).lean();
+  if (updated) return res.json(updated);
+  const latest = await Repair.findOne(owner).lean();
+  if (latest?.steps.some(step => step.stepIndex === stepIndex && step.isCompleted)) return res.json(latest);
+  return res.status(409).json({ message: 'Repair progress changed. Reload the session and try again.' });
+}

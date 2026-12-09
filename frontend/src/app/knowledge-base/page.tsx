@@ -1,12 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Search, BookOpen, Wrench, Shield, ArrowRight, X, Sparkles } from 'lucide-react';
-import { knowledgeBaseData, IKnowledgeItem, demoScenarios } from '@/utils/repairGuides';
+import Link from 'next/link';
+import { Search, BookOpen, Wrench, Shield, ArrowRight, X } from 'lucide-react';
+import { knowledgeBaseData, IKnowledgeItem } from '@/utils/repairGuides';
 
 export default function KnowledgeBase() {
-  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [activeItem, setActiveItem] = useState<IKnowledgeItem | null>(null);
@@ -32,34 +31,10 @@ export default function KnowledgeBase() {
     return matchesSearch && matchesCategory;
   });
 
-  // Autocomplete search suggestions mapping
-  const searchSuggestions = [
-    'SMC Reset',
-    'RAM Upgrade',
-    'Charging Port',
-    'Corrosion Clean',
-    'Capacitor blown'
-  ].filter(s => s.toLowerCase().includes(searchQuery.toLowerCase()) && searchQuery.length > 1);
-
-  // Helper to map guide to demo scenario for direct launcher link
-  const getDemoScenarioLink = (title: string): string | null => {
-    const lowerTitle = title.toLowerCase();
-    if (lowerTitle.includes('ram')) return 'laptop_ram_upgrade';
-    if (lowerTitle.includes('opening') || lowerTitle.includes('macbook')) return 'laptop_ram_upgrade';
-    if (lowerTitle.includes('corrosion') || lowerTitle.includes('battery')) return 'broken_charging_port';
-    if (lowerTitle.includes('capacitor') || lowerTitle.includes('motherboard')) return 'ssd_installation';
-    if (lowerTitle.includes('router') || lowerTitle.includes('volts')) return 'wifi_adapter_issue';
-    return null;
-  };
-
-  const handleLaunchRepair = (title: string) => {
-    const scId = getDemoScenarioLink(title);
-    if (scId) {
-      router.push(`/diagnose?scenario=${scId}`);
-    } else {
-      router.push('/diagnose');
-    }
-  };
+  const query = searchQuery.trim().toLowerCase();
+  const searchSuggestions = query.length > 1
+    ? filteredData.map(item => item.title).filter(title => title.toLowerCase() !== query).slice(0, 4)
+    : [];
 
   return (
     <div className="flex flex-col gap-8 md:gap-10 animate-in fade-in duration-200">
@@ -70,7 +45,7 @@ export default function KnowledgeBase() {
           Repair Knowledge Base
         </h1>
         <p className="text-sm text-gray-400 mt-1">
-          Search our database of hardware manuals, troubleshooting steps, and AI suggestions.
+          Search troubleshooting topics by device and symptom.
         </p>
       </div>
 
@@ -80,7 +55,7 @@ export default function KnowledgeBase() {
           <Search className="absolute left-4 top-3.5 w-5 h-5 text-gray-400" />
           <input
             type="text"
-            placeholder="Search diagnostics (e.g. RAM, SMC Reset, Charging Port)..."
+            aria-label="Search troubleshooting topics" placeholder="Search by device, repair, or symptom"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-12 pr-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-primary/50 text-white placeholder-gray-500 text-sm outline-none transition-colors"
@@ -225,25 +200,10 @@ export default function KnowledgeBase() {
               </div>
             </div>
 
-            {/* Launch Copilot Call to Action */}
-            <div className="p-4 rounded-xl bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-sm font-bold text-white">
-                <Sparkles className="w-4 h-4 text-primary" /> Run with AI Camera Overlay
-              </div>
-              <p className="text-xs text-gray-400">
-                You can troubleshoot this issue using RepairAI Copilot. The AI will overlay bounding boxes and instructions directly onto your camera feed.
-              </p>
-              <button
-                onClick={() => {
-                  handleLaunchRepair(activeItem.title);
-                  setActiveItem(null);
-                }}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-black bg-primary hover:bg-primary/95 transition-all duration-200 cursor-pointer shadow-lg shadow-primary/15"
-              >
-                Launch AI Live Repair
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+            {activeItem.reference && <a href={activeItem.reference} target="_blank" rel="noreferrer" className="text-sm text-primary underline">Manufacturer instructions</a>}
+            <Link href="/diagnose" className="inline-flex items-center gap-2 text-sm text-primary hover:underline">
+              Browse repair checklists <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       )}

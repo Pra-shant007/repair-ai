@@ -1,254 +1,4 @@
-export interface IComponent {
-  name: string;
-  bbox: [number, number, number, number]; // [x, y, w, h] on the camera overlay
-  confidence: number;
-}
-
-export interface IRepairStep {
-  stepIndex: number;
-  stepTitle: string;
-  safetyRisk: 'safe' | 'medium' | 'high';
-  verificationTrigger: string;
-  warningText?: string;
-}
-
-export interface IRepairScenario {
-  id: string;
-  deviceName: string;
-  deviceType: 'Laptop' | 'Smartphone' | 'Router' | 'Printer' | 'PC';
-  confidenceScore: number;
-  difficultyScore: number; // 1-100
-  estimatedCost: number;
-  successProbability: number; // 0-100
-  components: IComponent[];
-  steps: IRepairStep[];
-  chatContext: string;
-}
-
-export const demoScenarios: Record<string, IRepairScenario> = {
-  laptop_ram_upgrade: {
-    id: 'laptop_ram_upgrade',
-    deviceName: 'HP Pavilion 15',
-    deviceType: 'Laptop',
-    confidenceScore: 98.20,
-    difficultyScore: 25,
-    estimatedCost: 85.00,
-    successProbability: 98.00,
-    components: [
-      { name: 'RAM Slot A', bbox: [250, 160, 180, 50], confidence: 0.99 },
-      { name: 'RAM Slot B', bbox: [250, 220, 180, 50], confidence: 0.98 },
-      { name: 'Battery Connection', bbox: [100, 320, 140, 60], confidence: 0.97 },
-      { name: 'Cooling Fan', bbox: [450, 80, 120, 120], confidence: 0.96 }
-    ],
-    steps: [
-      { 
-        stepIndex: 1, 
-        stepTitle: 'Remove the 6 bottom cover Phillips screws.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'screws_removed'
-      },
-      { 
-        stepIndex: 2, 
-        stepTitle: 'Disconnect the battery safety connector to prevent short circuits.', 
-        safetyRisk: 'high', 
-        verificationTrigger: 'battery_disconnected',
-        warningText: 'DISCONNECT POWER: Ensure the charger is unplugged and the battery cable is disconnected before touching logic board components.'
-      },
-      { 
-        stepIndex: 3, 
-        stepTitle: 'Open the metal retaining clips on the sides of the active RAM module.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'clips_opened'
-      },
-      { 
-        stepIndex: 4, 
-        stepTitle: 'Insert the new DDR4 RAM module firmly at a 30-degree angle, then press down to click.', 
-        safetyRisk: 'medium', 
-        verificationTrigger: 'ram_inserted',
-        warningText: 'STATIC CHARGE: Touch a grounded metal object before inserting the memory module. Do not touch the gold pins.'
-      }
-    ],
-    chatContext: 'For upgrading RAM: Make sure to work on an anti-static mat. Always unplug the battery first (Step 2) because a dropped screw on the motherboard can short it out! Align the notch on the memory stick with the key in the socket.'
-  },
-  ssd_installation: {
-    id: 'ssd_installation',
-    deviceName: 'Dell Inspiron Desktop',
-    deviceType: 'PC',
-    confidenceScore: 95.80,
-    difficultyScore: 35,
-    estimatedCost: 110.00,
-    successProbability: 95.00,
-    components: [
-      { name: 'M.2 NVMe Slot', bbox: [320, 240, 160, 40], confidence: 0.96 },
-      { name: 'PCIe 16x Slot', bbox: [120, 150, 350, 60], confidence: 0.98 },
-      { name: 'CPU Cooler', bbox: [280, 50, 140, 140], confidence: 0.99 },
-      { name: 'SATA Connectors', bbox: [490, 300, 80, 100], confidence: 0.94 }
-    ],
-    steps: [
-      { 
-        stepIndex: 1, 
-        stepTitle: 'Unscrew the thumb screws and slide off the left side metal cover.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'cover_removed'
-      },
-      { 
-        stepIndex: 2, 
-        stepTitle: 'Locate the PCIe M.2 NVMe storage slot near the CPU fan.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'm2_located'
-      },
-      { 
-        stepIndex: 3, 
-        stepTitle: 'Remove the M.2 retaining screw from the motherboard standoff.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'screw_removed'
-      },
-      { 
-        stepIndex: 4, 
-        stepTitle: 'Slide the M.2 SSD into the socket and secure it with the standoff screw.', 
-        safetyRisk: 'medium', 
-        verificationTrigger: 'ssd_secured',
-        warningText: 'STATIC CHARGE: Work on a clean surface. Do not drag the desktop casing. Slide the SSD flat at a slight angle and tighten the screw gently.'
-      }
-    ],
-    chatContext: 'For M.2 SSD installation: Ensure you insert the drive at a slight angle before pressing down. Secure it with the tiny screw, but do not overtighten it. If it is not recognized in BIOS, verify that it is fully seated.'
-  },
-  laptop_not_booting: {
-    id: 'laptop_not_booting',
-    deviceName: 'MacBook Air 13" (Intel)',
-    deviceType: 'Laptop',
-    confidenceScore: 94.50,
-    difficultyScore: 60,
-    estimatedCost: 220.00,
-    successProbability: 75.00,
-    components: [
-      { name: 'Logic Board', bbox: [80, 60, 480, 240], confidence: 0.95 },
-      { name: 'IO Power Board', bbox: [30, 40, 70, 90], confidence: 0.97 },
-      { name: 'Battery Pack', bbox: [50, 310, 540, 120], confidence: 0.99 }
-    ],
-    steps: [
-      { 
-        stepIndex: 1, 
-        stepTitle: 'Connect the MagSafe charger and check the light color (amber = charging, green = charged, none = issue).', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'charger_connected'
-      },
-      { 
-        stepIndex: 2, 
-        stepTitle: 'Disconnect the battery connector to isolate power issues and run on charger direct.', 
-        safetyRisk: 'high', 
-        verificationTrigger: 'battery_isolated',
-        warningText: 'HIGH RISK: Use plastic tools ONLY when disconnecting the motherboard battery pins. Do not puncture the soft battery wrap.'
-      },
-      { 
-        stepIndex: 3, 
-        stepTitle: 'Perform an SMC reset (Shift + Control + Option + Power button) to reset hardware controllers.', 
-        safetyRisk: 'medium', 
-        verificationTrigger: 'smc_reset'
-      },
-      { 
-        stepIndex: 4, 
-        stepTitle: 'Reconnect the battery and test booting. If screen remains black, hook up an external HDMI monitor to check graphics.', 
-        safetyRisk: 'medium', 
-        verificationTrigger: 'boot_tested',
-        warningText: 'SAFETY: Do not touch exposed high-frequency capacitors near the power board when the device runs on active current.'
-      }
-    ],
-    chatContext: 'Laptop not booting: If the fan spins but the screen is blank, the screen backlight or display cable may be faulty. An SMC reset is effective when charging controllers fail.'
-  },
-  broken_charging_port: {
-    id: 'broken_charging_port',
-    deviceName: 'Samsung Galaxy S21',
-    deviceType: 'Smartphone',
-    confidenceScore: 96.10,
-    difficultyScore: 80,
-    estimatedCost: 75.00,
-    successProbability: 80.00,
-    components: [
-      { name: 'USB-C Charging Board', bbox: [260, 380, 120, 60], confidence: 0.98 },
-      { name: 'Main Battery Pack', bbox: [180, 100, 280, 260], confidence: 0.99 },
-      { name: 'Main Flex Cable Ribbon', bbox: [220, 290, 200, 80], confidence: 0.96 }
-    ],
-    steps: [
-      { 
-        stepIndex: 1, 
-        stepTitle: 'Apply heat gun along the glass edges to soften back cover glue.', 
-        safetyRisk: 'high', 
-        verificationTrigger: 'back_heated',
-        warningText: 'OVERHEATING: Do not exceed 80°C. Keep heat gun moving continuously to avoid thermal damage to the OLED display panel.'
-      },
-      { 
-        stepIndex: 2, 
-        stepTitle: 'Apply a suction tool and gently slide opening picks to separate the back cover.', 
-        safetyRisk: 'medium', 
-        verificationTrigger: 'back_separated',
-        warningText: 'GLASS SPLINTERS: If the back glass is cracked, cover it with clear packing tape first before applying the suction cup.'
-      },
-      { 
-        stepIndex: 3, 
-        stepTitle: 'Unscrew the wireless charging coil screws and disconnect its connector.', 
-        safetyRisk: 'medium', 
-        verificationTrigger: 'coil_removed'
-      },
-      { 
-        stepIndex: 4, 
-        stepTitle: 'Remove the sub-board shielding cover to reveal the USB-C dock board.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'shield_removed'
-      },
-      { 
-        stepIndex: 5, 
-        stepTitle: 'Disconnect the main flex ribbon, unscrew and replace the USB-C charging board.', 
-        safetyRisk: 'high', 
-        verificationTrigger: 'board_replaced',
-        warningText: 'BATTERY CELL SENSITIVITY: Keep screwdriver and metal tools away from the soft lithium battery pack. Puncturing it causes chemical fire.'
-      }
-    ],
-    chatContext: 'USB-C port replacement: A heat gun should not be held in one place for more than 5 seconds or it will melt the battery or display components. Watch the battery! Keep sharp picks away from the battery cells.'
-  },
-  wifi_adapter_issue: {
-    id: 'wifi_adapter_issue',
-    deviceName: 'Linksys AC1900 Router',
-    deviceType: 'Router',
-    confidenceScore: 92.40,
-    difficultyScore: 50,
-    estimatedCost: 35.00,
-    successProbability: 90.00,
-    components: [
-      { name: 'WiFi Transceiver Chipset', bbox: [200, 150, 140, 140], confidence: 0.91 },
-      { name: 'Antenna Feeder Leads', bbox: [80, 50, 480, 80], confidence: 0.95 },
-      { name: 'Power Input Regulators', bbox: [450, 250, 100, 120], confidence: 0.96 }
-    ],
-    steps: [
-      { 
-        stepIndex: 1, 
-        stepTitle: 'Remove the rubber feet pads and locate the structural screw slots.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'feet_removed'
-      },
-      { 
-        stepIndex: 2, 
-        stepTitle: 'Unscrew and pry open the plastic outer housing clips.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'housing_opened'
-      },
-      { 
-        stepIndex: 3, 
-        stepTitle: 'Examine antenna wire micro-coaxial (U.FL) connections. Check if they have popped off.', 
-        safetyRisk: 'safe', 
-        verificationTrigger: 'antennas_checked'
-      },
-      { 
-        stepIndex: 4, 
-        stepTitle: 'Press down on coaxial connectors to snap them back onto the gold pads, or solder broken leads.', 
-        safetyRisk: 'medium', 
-        verificationTrigger: 'leads_secured',
-        warningText: 'DAMAGE RISK: Micro-coaxial ports are extremely fragile. Only align and press down using a soft plastic spudger or your fingernail.'
-      }
-    ],
-    chatContext: 'Router repair: Micro-coaxial cables snap on with a tiny click. Do not press too hard or you will damage the gold receiver socket on the logic board. No static should touch the chipsets.'
-  }
-};
+export { catalog as demoScenarios, matchingGuides } from '../../../backend/src/catalog';
 
 export interface IKnowledgeItem {
   title: string;
@@ -257,47 +7,51 @@ export interface IKnowledgeItem {
   symptoms: string[];
   toolsNeeded: string[];
   difficulty: 'Beginner' | 'Intermediate' | 'Expert';
+  reference?: string;
 }
 
 export const knowledgeBaseData: IKnowledgeItem[] = [
   {
-    title: 'MacBook Bottom Casing Opening Guide',
+    title: 'MacBook won’t turn on',
     deviceType: 'Laptop Repairs',
-    summary: 'Step-by-step documentation on screwdrivers, suction picks, and latches to safely remove the bottom casing of an Apple laptop without stripping Pentalobe screws.',
-    symptoms: ['Stripped screws', 'Tight cover plates', 'SMC reset access'],
-    toolsNeeded: ['P5 Pentalobe screwdriver', 'Plastic spudger', 'Suction cup'],
+    summary: 'Check the charger and outlet, disconnect accessories, and follow Apple’s power button checks before considering service.',
+    symptoms: ['No power', 'Blank screen', 'Intel SMC reset'],
+    toolsNeeded: ['Compatible charger', 'Working outlet'],
+    reference: 'https://support.apple.com/en-us/102623',
     difficulty: 'Beginner'
   },
   {
-    title: 'Cleaning Corroded Battery Terminals',
+    title: 'Galaxy phone won’t charge',
     deviceType: 'Mobile Repairs',
-    summary: 'Guidelines on using anhydrous isopropyl alcohol and fine plastic bristle brushes to clean acid or moisture corrosion from phone terminals.',
-    symptoms: ['Failure to turn on', 'Corrosion spots', 'Intermittent battery contact'],
-    toolsNeeded: ['Isopropyl Alcohol 99%', 'ESD soft brush', 'Anti-static tweezers'],
+    summary: 'Check the cable and charger. If the phone reports moisture, unplug it and follow Samsung’s drying guidance before trying wired charging again.',
+    symptoms: ['Slow charging', 'Moisture alert', 'No charge'],
+    toolsNeeded: ['Compatible charger and cable'],
+    reference: 'https://www.samsung.com/ae/support/mobile-devices/what-to-do-if-your-galaxy-phone-is-not-charging/',
     difficulty: 'Intermediate'
   },
   {
-    title: 'Diagnosing Blown Motherboard Capacitors',
+    title: 'Desktop PC has no power',
     deviceType: 'PC Repairs',
-    summary: 'A visual manual for detecting bulging, leaking, or scorched capacitors on motherboards, along with safety protocols for high voltage residue.',
+    summary: 'Check the outlet, power cord, and external connections. If there is a burning smell or visible damage, disconnect power and arrange service.',
     symptoms: ['Sudden power off', 'Bulging motherboard caps', 'Burnt electronics smell'],
-    toolsNeeded: ['Multimeter', 'Soldering station', 'Safety goggles'],
+    toolsNeeded: ['Working outlet', 'Compatible power cord'],
+    reference: 'https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/fix-common-issues/no-power',
     difficulty: 'Expert'
   },
   {
-    title: 'Resetting Printer Ink Sensor Calibration',
+    title: 'Printer won’t recognize a cartridge',
     deviceType: 'Printer Repairs',
-    summary: 'Manual override steps for bypassing false empty alerts and cleaning ink build-up on optical printhead sensors.',
+    summary: 'Match the cartridge to your printer model. Follow the printer’s on-screen instructions for reinstalling it, then use the model’s support guide if the error returns.',
     symptoms: ['Cartridge not recognized', 'False empty alerts', 'Streaky lines'],
-    toolsNeeded: ['Microfiber cloth', 'Distilled water', 'Compressed air'],
+    toolsNeeded: ['Printer model number', 'Compatible cartridge'],
     difficulty: 'Beginner'
   },
   {
-    title: 'Router Power Supply Volts Checking',
+    title: 'Router has no power',
     deviceType: 'Router Repairs',
-    summary: 'Using a digital multimeter to measure if a router\'s external brick adapter is providing stable 12V direct current.',
+    summary: 'Check the outlet and the manufacturer-approved power adapter. If there are still no lights, consult the model’s support guide.',
     symptoms: ['Status LED flickering', 'Frequent disconnects', 'No power response'],
-    toolsNeeded: ['Digital Multimeter', 'Known good 12V adapter'],
+    toolsNeeded: ['Working outlet', 'Manufacturer-approved adapter'],
     difficulty: 'Intermediate'
   }
 ];

@@ -73,4 +73,5 @@ const RepairSchema = new Schema<IRepair>(
   }
 );
 
+RepairSchema.index({ userId: 1, updatedAt: -1 });
 export default model<IRepair>('Repair', RepairSchema);

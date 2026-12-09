@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --font-outfit: system-ui, sans-serif;
   --color-primary: #00f0ff;
   --color-accent: #8a2be2;
   --color-bg-dark: #050508;

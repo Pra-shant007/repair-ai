@@ -2,46 +2,54 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Cpu, User, LogOut, LayoutDashboard, Wrench, BookOpen, Video, LogIn } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Cpu, LogOut, LayoutDashboard, Wrench, BookOpen, LogIn } from 'lucide-react';
+import { api, errorMessage, type User } from '@/utils/api';
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [user, setUser] = useState<{ fullName: string; email: string } | null>(null);
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
+  const [logoutError, setLogoutError] = useState('');
   useEffect(() => {
-    // Check localStorage for logged-in user details
-    const token = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
-    if (token && storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (e) {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-      }
-    }
-  }, [pathname]); // Refresh user state on page navigation
+    let active = true;
+    const refresh = () => {
+      void api<{ user: User }>('/auth/profile').then(
+        ({ user }) => { if (active) setUser(user); },
+        () => { if (active) setUser(null); },
+      );
+    };
+    refresh();
+    window.addEventListener('repair-auth-changed', refresh);
+    return () => {
+      active = false;
+      window.removeEventListener('repair-auth-changed', refresh);
+    };
+  }, [pathname]);
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
-    setDropdownOpen(false);
-    window.location.href = '/'; // Redirect to home
-  };
+  async function handleLogout() {
+    try {
+      await api('/auth/signout', 'POST');
+      setUser(null);
+      setDropdownOpen(false);
+      setLogoutError('');
+      router.replace('/');
+    } catch (cause) {
+      setLogoutError(errorMessage(cause));
+    }
+  }
 
   const navLinks = [
     { name: 'Live Repair', href: '/diagnose', icon: Wrench },
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Knowledge Base', href: '/knowledge-base', icon: BookOpen },
-    { name: 'Expert Consult', href: '/dashboardVideo', icon: Video },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full px-6 py-4">
-      <div className="mx-auto max-w-7xl glass-panel rounded-2xl px-6 py-3 flex items-center justify-between shadow-xl">
+    <header className="sticky top-0 z-50 w-full px-3 py-3 sm:px-6">
+      <div className="mx-auto max-w-7xl glass-panel rounded-2xl px-3 py-3 flex flex-wrap gap-3 items-center sm:px-6 justify-between shadow-xl">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/20">
@@ -54,7 +62,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav aria-label="Main navigation" className="order-last flex w-full flex-wrap items-center gap-1 lg:order-none lg:w-auto">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             const Icon = link.icon;
@@ -62,7 +70,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                className={`flex items-center gap-2 px-2 py-2 rounded-xl text-xs sm:px-3 sm:text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-primary/10 text-primary glow-border'
                     : 'text-gray-400 hover:text-white hover:bg-white/5'
@@ -80,7 +88,7 @@ export default function Navbar() {
           {user ? (
             <div className="flex items-center gap-3">
               <button
-                onClick={() => setDropdownOpen(!dropdownOpen)}
+                onClick={() => setDropdownOpen(!dropdownOpen)} aria-label="Account menu" aria-expanded={dropdownOpen}
                 className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-primary/40 hover:bg-white/10 transition-all duration-200 cursor-pointer"
               >
                 <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-sm text-white">
@@ -110,6 +118,7 @@ export default function Navbar() {
                     <LogOut className="w-4 h-4" />
                     Sign Out
                   </button>
+                  {logoutError && <p role="alert" className="px-4 text-xs text-red-300">{logoutError}</p>}
                 </div>
               )}
             </div>

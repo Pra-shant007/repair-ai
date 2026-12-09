@@ -18,6 +18,7 @@ export default function CircuitBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -71,7 +72,7 @@ export default function CircuitBackground() {
     }
 
     // Active electrical data pulses running down paths
-    let activePaths: Path[] = [];
+    const activePaths: Path[] = [];
 
     const spawnPath = () => {
       if (activePaths.length > 15) return;

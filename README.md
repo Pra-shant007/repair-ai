@@ -1,70 +1,42 @@
-# RepairAI Copilot - AI-Powered Live Device Repair Assistant
+# RepairAI Copilot
 
-RepairAI Copilot is a premium, startup-grade web platform designed for a national-level hackathon showcase. It serves as an AI technician standing beside the user, continuously monitoring the repair process via a camera feed, verifying step completions, and guiding users safely.
+RepairAI provides repair checklists, camera-based device identification, AI photo observations, repair chat, and printable checklist reports. Signed-in repairs and camera identifications are stored in MongoDB. Guests can use checklists and print a report during the current visit.
 
----
+After identifying a device, select the symptom and start its checklist from the scan result. The catalog covers 141 device categories, including phones, computer accessories, audio gear, smart-home devices, and household appliances. Exact model matches can also offer dedicated guides. Unrecognized devices get a basic checklist.
 
-## 🎨 Theme & Architecture
-- **Design Inspiration**: Apple, OpenAI, Tesla, Stripe, Linear.
-- **Tech Stack**: Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, Express (TypeScript), MongoDB/Mongoose.
-- **Database Fallback**: Automatically activates a local mock memory datastore if no MongoDB connection string is provided.
-- **Hands-Free Operation**: Uses the Web Speech API for Text-to-Speech (reading directions aloud) and Speech-to-Text (processing voice navigation commands).
-- **Step Verification**: Runs a background loop that takes webcam frames every 3 seconds to verify step completion.
-- **Safety Mode**: Visual warning banner and progression lock for high-risk steps.
-- **AI Chat Assistant**: Persistent chatbot sidebar assisting with troubleshooting.
+## Local development
 
----
+Install Node.js 24 and MongoDB. Set the following values in the root `.env` using [.env.example](.env.example) as a reference. Process environment values take priority, followed by the root `.env` and then `backend/.env`.
 
-## 📂 Repository Structure
-```
-repair-ai/
-├── package.json                   # Root package & workspace manager
-├── database/
-│   └── mongo-schemas.json         # MongoDB schemas documentation
-├── backend/
-│   ├── package.json               # Backend setup
-│   ├── tsconfig.json              # TypeScript compilation setup
-│   └── src/
-│       ├── index.ts               # Express Server Entrypoint
-│       ├── config/db.ts           # Mongoose DB connection & mock database fallback
-│       ├── models/                # User, Diagnostic, Repair, and Report schemas
-│       ├── routes/                # Auth, AI, and Repair routes
-│       └── controllers/           # API handlers for auth, step verification, and chat
-└── frontend/
-    ├── package.json               # Next.js setup
-    └── src/
-        ├── app/                   # App Router pages (Landing, Diagnose, Dashboard)
-        ├── components/            # UI components (CircuitCanvas, CameraFeed, Chatbot)
-        └── utils/                 # PDF generator & Guide scenarios
-```
+| Variable | Value |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string. For local MongoDB, use `mongodb://127.0.0.1:27017/repair_ai`. |
+| `JWT_SECRET` | Random secret of at least 32 bytes. Generate one with `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. |
+| `GEMINI_API_KEY` | Server-side key for device identification, photo observations, and chat. Checklists and reports work without it. |
+| `GEMINI_MODEL` | Optional. Defaults to [Gemini 3.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite). |
 
----
-
-## 🚀 Getting Started
-
-### 1. Prerequisite Installations
-Ensure you have **Node.js (v18+)** and **npm** installed.
-
-### 2. Install Dependencies
-Run this command from the root folder to install packages for both services:
-```bash
+```sh
+npm ci
 npm run install:all
-```
-
-### 3. Run the Applications
-Start both the Express API backend and Next.js frontend concurrently in developer mode:
-```bash
 npm run dev
 ```
-- **Backend API**: `https://repair-ai.onrender.com`
-- **Frontend Client**: `http://localhost:3000`
 
----
+Open **http://localhost:3000**. The API listens on port 5000 by default. Start production builds with `npm run build`, then run each app with `npm run start --prefix backend` and `npm run start --prefix frontend` in separate terminals. For local HTTP testing with the backend in production mode, set `ALLOW_INSECURE_HTTP=true` on the backend only.
 
-## 🛠️ Demo Scenarios Available
-Select any of these high-fidelity mock paths in the Live Repair page to see full bounding boxes, safety instructions, and step verification:
-1. **RAM Upgrade** (HP Pavilion 15)
-2. **SSD Installation** (Dell Inspiron Desktop)
-3. **Laptop Not Booting** (MacBook Air 13")
-4. **Charging Port Issue** (Samsung Galaxy S21)
-5. **WiFi Adapter Issue** (Linksys AC1900 Router)
+## Deploy
+
+Set `MONGODB_URI` to a MongoDB instance reachable from the API container. Use production credentials in your host environment or a deployment-managed secret store. From the repository root run:
+
+```sh
+docker compose up --build -d
+```
+
+Point your HTTPS reverse proxy at `127.0.0.1:3000` and preserve the public `Host` header. The browser uses the frontend’s origin for API calls. The API is private to the Compose network, and its `/health` endpoint reports MongoDB readiness. Keep `ALLOW_INSECURE_HTTP` disabled for public deployments. Camera and microphone access require HTTPS outside localhost.
+
+For separately hosted Node services, build from the repository root so the frontend can read the shared guide catalog. Set `NODE_ENV=production` for the API and `REPAIR_API_URL` on the frontend to the private backend origin. Use MongoDB backups and set a Gemini project quota appropriate for the deployment.
+
+## Verify
+
+Run `npm run check` for frontend lint and both production builds. With both services running against a disposable MongoDB database, run `npm run smoke` to exercise account signup, session ownership, step sequencing, safety acknowledgment, retry behavior, and dashboard persistence through the frontend. Override `SMOKE_ORIGIN` for a different port.
+
+Camera snapshots are sent to Gemini only when the user chooses **Identify device** or **Check photo**. Raw frames are not stored by the app. Photo observations are advisory and never mark steps complete. Voice commands depend on browser support. Historical simulated diagnostics are excluded from the camera identification history.
