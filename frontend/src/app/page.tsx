@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Camera, CheckCircle2, MessageSquare, Wrench } from 'lucide-react';
+import { BookOpen, Camera, CheckCircle2, MessageSquare, Play } from 'lucide-react';
 import { demoScenarios } from '@/utils/repairGuides';
 
 const features = [
@@ -19,8 +19,10 @@ export default function Home() {
           <p className="max-w-xl text-lg text-gray-300">
             Identify a device with your camera, follow a repair checklist, and keep a record of what you’ve done.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/diagnose" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-black hover:bg-cyan-200"><Wrench size={19} /> Start a repair</Link>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link href="/diagnose" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-8 py-3 text-lg font-bold text-black shadow-lg shadow-primary/20 transition-colors hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+              <Play size={18} fill="currentColor" aria-hidden="true" /> Start
+            </Link>
             <Link href="/knowledge-base" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 font-semibold text-white hover:bg-white/10"><BookOpen size={19} /> Knowledge base</Link>
           </div>
         </div>
