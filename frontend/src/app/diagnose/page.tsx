@@ -3,9 +3,13 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Camera, CheckCircle2, FileText, Mic, Volume2, Wrench } from 'lucide-react';
+import { Camera, CheckCircle2, FileText, Wrench } from 'lucide-react';
 import ScanRepair, { type DeviceScan } from '@/components/ScanRepair';
 import CameraFeed, { type CameraHandle } from '@/components/CameraFeed';
+import Diagnosis from '@/components/Diagnosis';
+import StepVisual from '@/components/StepVisual';
+import VoiceAssistant from '@/components/VoiceAssistant';
+import guidance from '@/utils/stepGuidance.json';
 import Chatbot from '@/components/Chatbot';
 import { api, ApiError, errorMessage, type RepairSession, type User } from '@/utils/api';
 import { demoScenarios } from '@/utils/repairGuides';
@@ -13,14 +17,8 @@ import { downloadReport } from '@/utils/pdfGenerator';
 
 const guideOptions = Object.entries(demoScenarios).sort(([, a], [, b]) => a.deviceName.localeCompare(b.deviceName));
 
-type Recognition = {
-  start(): void;
-  abort(): void;
-  lang: string;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onend: (() => void) | null;
-  onerror: (() => void) | null;
-};
+const stepGuidance: Record<string, string[][]> = guidance;
+type PhotoCheck = { observation: string; point: { x: number; y: number; label: string } | null };
 
 function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessionId: string | null }) {
   const router = useRouter();
@@ -28,10 +26,7 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
   const camera = useRef<CameraHandle>(null);
   const requestId = useRef<string>(null);
   const busy = useRef(false);
-  const nextButton = useRef<HTMLButtonElement>(null);
-  const backButton = useRef<HTMLButtonElement>(null);
-  const speakButton = useRef<HTMLButtonElement>(null);
-  const recognition = useRef<Recognition>(null);
+  const [stopped, setStopped] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<RepairSession | null>(null);
   const [index, setIndex] = useState(0);
@@ -42,14 +37,14 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
   const [error, setError] = useState('');
   const [scan, setScan] = useState<DeviceScan | null>(null);
   const [scanMessage, setScanMessage] = useState('');
-  const [observation, setObservation] = useState('');
-  const [listening, setListening] = useState(false);
+  const [photo, setPhoto] = useState<PhotoCheck & { frame: string }>();
   const steps = session?.steps ?? guide.steps.map(step => ({ ...step, isCompleted: false }));
   const step = steps[index];
   const finished = index === steps.length;
   const done = step && (step.isCompleted || manualDone.includes(step.stepIndex));
   const requiresSafety = step && step.safetyRisk !== 'safe';
-  const locked = requiresSafety && !safety;
+  const locked = stopped || (requiresSafety && !safety);
+  const cues = stepGuidance[scenarioId];
   const guideStep = guide.steps.find(item => item.stepIndex === step?.stepIndex && item.stepTitle === step?.stepTitle);
   const ready = !loading && (!sessionId || !!session);
 
@@ -80,16 +75,6 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
     return () => controller.abort();
   }, [scenarioId, sessionId]);
 
-  useEffect(() => () => {
-    const rec = recognition.current;
-    if (rec) {
-      rec.onend = null;
-      rec.onerror = null;
-      rec.onresult = null;
-      rec.abort();
-    }
-    window.speechSynthesis?.cancel();
-  }, []);
 
   async function run(label: string, action: () => Promise<void>) {
     if (busy.current) return;
@@ -120,6 +105,8 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
         '/ai/detect-device', 'POST', { frameImage: snapshot() },
       );
       if (result.identified) {
+        setStopped(false);
+        setPhoto(undefined);
         setScan({ _id: result.diagnosticId, deviceName: result.deviceName, deviceType: result.deviceType });
       } else {
         setScanMessage('No clear electronic device found. Try a closer, well-lit photo.');
@@ -130,11 +117,12 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
   function inspect() {
     if (!step || locked || !guideStep || finished) return;
     void run('Checking photo…', async () => {
-      setObservation('');
-      const result = await api<{ observation: string }>('/ai/verify', 'POST', {
-        scenarioId, stepIndex: step.stepIndex, safetyAcknowledged: safety, frameImage: snapshot(),
+      setPhoto(undefined);
+      const frame = snapshot();
+      const result = await api<PhotoCheck>('/ai/verify', 'POST', {
+        scenarioId, stepIndex: step.stepIndex, safetyAcknowledged: safety, frameImage: frame,
       });
-      setObservation(result.observation);
+      setPhoto({ ...result, frame });
     });
   }
 
@@ -142,7 +130,7 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
     if (busy.current) return;
     setIndex(index);
     setSafety(false);
-    setObservation('');
+    setPhoto(undefined);
   }
 
   function complete() {
@@ -164,49 +152,6 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
     });
   }
 
-  function speak() {
-    if (!step || !window.speechSynthesis) {
-      setError('Read-aloud is unavailable in this browser.');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(new SpeechSynthesisUtterance(
-      [requiresSafety ? guideStep?.warningText || 'Review the safety precautions for this step.' : '', step.stepTitle].filter(Boolean).join(' '),
-    ));
-  }
-
-  function toggleMic() {
-    if (recognition.current) {
-      recognition.current.onerror = null;
-      recognition.current.abort();
-      return;
-    }
-    type Browser = Window & { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
-    const browser = window as Browser;
-    const Speech = browser.SpeechRecognition || browser.webkitSpeechRecognition;
-    if (!Speech) {
-      setError('Voice commands are unavailable in this browser.');
-      return;
-    }
-    const rec = new Speech();
-    rec.lang = 'en-US';
-    rec.onresult = event => {
-      const command = event.results[0]?.[0]?.transcript.toLowerCase().trim().replace(/[.!?,]+$/, '');
-      if (command === 'next') nextButton.current?.click();
-      if (command === 'back' || command === 'previous') backButton.current?.click();
-      if (command === 'repeat') speakButton.current?.click();
-    };
-    rec.onend = () => { recognition.current = null; setListening(false); };
-    rec.onerror = () => { setError('Could not use the microphone. Check browser permissions.'); };
-    try {
-      rec.start();
-      recognition.current = rec;
-      setListening(true);
-    } catch {
-      setError('Could not start voice recognition.');
-    }
-  }
-
   const button = 'inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-sm font-medium hover:bg-white/10 disabled:opacity-40';
   const primary = button + ' bg-primary text-black hover:bg-cyan-200';
 
@@ -217,16 +162,19 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
           <h1 className="flex items-center gap-3 text-3xl font-bold text-white"><Wrench className="text-primary" /> Repair workspace</h1>
           <p className="mt-2 text-sm text-gray-400">Identify your device to choose a repair, or select a guide manually.</p>
         </div>
-        <label className="flex flex-col gap-1 text-sm text-gray-300">
+        <label className="flex min-w-0 flex-col gap-1 text-sm text-gray-300">
           Repair guide
           <select value={scenarioId} onChange={event => router.push('/diagnose?scenario=' + event.target.value)}
-            disabled={!!pending} className="rounded-xl border border-white/15 bg-[#101018] p-2 text-white">
+            disabled={!!pending} className="w-full min-w-0 max-w-md rounded-xl border border-white/15 bg-[#101018] p-2 text-white">
             {guideOptions.map(([id, item]) => <option key={id} value={id}>{item.deviceName} · {item.issue}</option>)}
           </select>
         </label>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="flex flex-col gap-3">
+        <section className={`flex min-w-0 flex-col gap-3 ${!user && !loading ? 'max-lg:hidden' : ''}`}>
+          {ready && !scan && !stopped && guideStep && cues?.[index] && <div className="hidden lg:block">
+            <StepVisual id={scenarioId} labels={cues.map(([label]) => label)} index={index} />
+          </div>}
           <CameraFeed cameraRef={camera} />
           <button type="button" className={button} onClick={identify} disabled={!user || !!pending}>
             <Camera size={16} /> Identify device
@@ -234,7 +182,7 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
           <p className="text-xs text-gray-400">The camera stays on your device until you request a photo check or identification. Those actions send a snapshot to Gemini.</p>
           {scanMessage && <p role="status" className="text-sm text-primary">{scanMessage}</p>}
         </section>
-        <section className="glass-panel flex flex-col gap-4 rounded-2xl p-5 sm:p-6">
+        <section className="glass-panel flex min-w-0 flex-col gap-4 rounded-2xl p-4 sm:p-6">
           {scan ? <><ScanRepair key={scan._id} scan={scan} /><button type="button" className="text-sm text-gray-400 underline" onClick={() => setScan(null)}>Back to checklist</button></> : <>
           <header className="flex items-start justify-between gap-3">
             <div>
@@ -248,7 +196,13 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
           {loading && <p role="status" className="text-sm text-gray-400">Loading repair workspace…</p>}
           {ready && step && (
             <>
+              <Diagnosis scenarioId={scenarioId} signedIn={!!user} onStop={setStopped}
+                choose={id => { if (id !== scenarioId) router.push('/diagnose?scenario=' + id); }} />
+              {!stopped && <>
               <h3 className="text-lg font-semibold text-white">{step.stepTitle}</h3>
+              {guideStep && cues?.[index] && <div className="lg:hidden">
+                <StepVisual id={scenarioId} labels={cues.map(([label]) => label)} index={index} />
+              </div>}
               {guide.reference && <a href={guide.reference} target="_blank" rel="noreferrer" className="text-sm text-primary underline">Manufacturer instructions</a>}
               {requiresSafety && (
                 <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-sm text-amber-100">
@@ -259,18 +213,36 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
                   </label>
                 </div>
               )}
+              <VoiceAssistant key={index + ':' + locked + ':' + done} disabled={!!pending} signedIn={!!user}
+                english={[guideStep?.warningText || (requiresSafety ? 'Review the safety precautions first.' : ''), step.stepTitle].filter(Boolean).join(' ')}
+                hinglish={guideStep ? cues?.[index]?.[1] : undefined}
+                back={index > 0 ? () => navigate(index - 1) : undefined}
+                next={done ? () => navigate(index + 1) : undefined}
+                complete={!locked && !done ? complete : undefined} />
               <div className="flex flex-wrap gap-2">
-                <button type="button" ref={speakButton} className={button} onClick={speak}><Volume2 size={16} /> Read step</button>
-                <button type="button" className={button} onClick={toggleMic} title="Say Next, Back or Repeat"><Mic size={16} /> {listening ? 'Say Next, Back, or Repeat' : 'Voice command'}</button>
                 <button type="button" className={button} onClick={inspect} disabled={!user || !!pending || !!locked || !guideStep}><Camera size={16} /> Check photo</button>
               </div>
-              {observation && <p className="rounded-lg bg-white/5 p-3 text-sm text-gray-200" role="status"><strong>AI observation</strong><br />{observation}<br /><span className="text-xs text-gray-400">Check the work yourself before marking the step complete.</span></p>}
+              {photo && <figure className="grid gap-2 rounded-lg bg-white/5 p-3 text-sm" aria-live="polite">
+                {photo.point && <div className="relative overflow-hidden rounded-lg">
+                  {/* A temporary local camera frame cannot use the image optimisation service. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo.frame} alt={'Camera snapshot highlighting ' + photo.point.label} className="w-full" />
+                  <span className="absolute size-9 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-primary bg-primary/15 ring-2 ring-black"
+                    style={{ left: photo.point.x / 10 + '%', top: photo.point.y / 10 + '%' }} />
+                </div>}
+                <figcaption><strong>{photo.point ? 'Possible location · ' + photo.point.label : 'No clear marker · try a closer photo'}</strong>
+                  <p>{photo.observation}</p>
+                  <p className="text-xs text-gray-400">Verify the part and the work yourself before continuing.</p>
+                </figcaption>
+                <button type="button" className="justify-self-start underline" onClick={() => setPhoto(undefined)}>Dismiss photo</button>
+              </figure>}
               <div className="flex flex-wrap gap-2">
-                <button type="button" ref={backButton} className={button} disabled={index === 0 || !!pending} onClick={() => navigate(index - 1)}>Back</button>
+                <button type="button" className={button} disabled={index === 0 || !!pending} onClick={() => navigate(index - 1)}>Back</button>
                 {done
-                  ? <button type="button" ref={nextButton} className={primary} disabled={!!pending} onClick={() => navigate(index + 1)}>{index + 1 === steps.length ? 'Finish' : 'Next step'}</button>
+                  ? <button type="button" className={primary} disabled={!!pending} onClick={() => navigate(index + 1)}>{index + 1 === steps.length ? 'Finish' : 'Next step'}</button>
                   : <button type="button" className={primary} disabled={!!locked || !!pending} onClick={complete}><CheckCircle2 size={16} /> Mark complete</button>}
               </div>
+              </>}
             </>
           )}
           {ready && finished && (
@@ -295,8 +267,8 @@ function RepairWorkspace({ scenarioId, sessionId }: { scenarioId: string; sessio
 
 function DiagnoseContent() {
   const params = useSearchParams();
-  const requested = params.get('scenario') || 'laptop_ram_upgrade';
-  const scenarioId = Object.hasOwn(demoScenarios, requested) ? requested : 'laptop_ram_upgrade';
+  const requested = params.get('scenario') || 'general_check';
+  const scenarioId = Object.hasOwn(demoScenarios, requested) ? requested : 'general_check';
   const sessionId = params.get('repair');
   return <RepairWorkspace key={scenarioId + (sessionId || '')} scenarioId={scenarioId} sessionId={sessionId} />;
 }

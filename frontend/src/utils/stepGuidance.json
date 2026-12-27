@@ -1,0 +1,755 @@
+{
+  "laptop_ram_upgrade": [
+    ["Power adapter","Case kholne se pehle external power hatao. Exact model ki service guide mein replaceable RAM ka support check karo. Laptop shut down karo, charger unplug karo aur guide ke mutabik cover kholo."],
+    ["Battery connector","Charger unplugged rakho. RAM chhoone se pehle service guide ke mutabik internal battery ka connector disconnect karo, taaki short circuit na ho."],
+    ["Retaining clips","RAM module ke dono side ki metal clips kholo."],
+    ["RAM module","Static charge se bachne ke liye pehle grounded metal chhoo lo. Gold pins mat chhoona. Compatible RAM lagao aur dono clips ki fitting check karo."],
+    ["System memory","Service guide se laptop reassemble karo, start karo aur system mein installed memory check karo."]
+  ],
+  "ssd_installation": [
+    ["Power cord","Exact Inspiron model ka drive support check karo aur files ka backup lo. Shut down karke plug nikalo. Dell guide se case kholo, power supply ka cover band rakho."],
+    ["M.2 slot","Service guide se storage slot dhoondo. Drive ka interface aur size match karo."],
+    ["Standoff screw","Motherboard ke standoff se M dot two ka retaining screw nikalo."],
+    ["SSD socket","Saaf surface par kaam karo, case mat ghaseeto. M dot two SSD ko halke angle par socket mein lagao aur screw gently tight karo."],
+    ["Storage settings","Case band karo, power reconnect karo aur system mein nayi drive check karo."]
+  ],
+  "laptop_not_booting": [
+    ["Adapter and cable","Power outlet, compatible charger aur cable check karo. Accessories disconnect karo."],
+    ["Power button","Apple ki troubleshooting guide se power button ke checks follow karo."],
+    ["Intel model","Sirf Intel Mac ke liye exact model ki Apple S M C reset instructions dekho."],
+    ["Service notes","Agar Mac ab bhi start nahi hua, observations likho aur service arrange karo."]
+  ],
+  "broken_charging_port": [
+    ["Charging port","Battery phooli ya damaged ho toh ruk jao. Cable, charger aur port dekho. Phone kholne se pehle exact S twenty one model, tools aur service procedure verify karo."],
+    ["Back glass","Phone off karke unplug karo. Back glass cracked ho toh suction cup se pehle clear packing tape lagao. Sirf model ki service guide se phone kholo."],
+    ["Battery connector","Damaged battery use mat karo aur battery par zor mat lagao. Internal boards chhoone se pehle service procedure se battery disconnect karo."],
+    ["Charging board","Charging board ka part number exact model se match karo."],
+    ["Charging cable","Part ya cable layout alag ho toh ruk jao. Model ki replacement aur reassembly guide follow karo, phir charging test karo."]
+  ],
+  "wifi_adapter_issue": [
+    ["Wi-Fi settings","Exact router model verify karo. Normal settings aur ek working device se Wi-Fi check karo."],
+    ["Antenna","External antenna ki connection aur visible damage dekho."],
+    ["Model label","Hardware revision ke liye manufacturer ki service guide check karo."],
+    ["Service notes","Internal fault lage toh findings likho aur repair arrange karo."]
+  ],
+  "phone_charge": [
+    ["Charging port","Moisture alert, phooli battery ya damaged port ho toh charging rok do."],
+    ["Cable and adapter","Working socket mein ek tested compatible cable aur charger try karo."],
+    ["Battery level","Battery settings aur charge level dekho. Charge nahi badhe toh model aur message service ke liye note karo."]
+  ],
+  "phone_network": [
+    ["Wi-Fi network","Doosra device isi Wi-Fi se connect hota hai ya nahi, dekho."],
+    ["Wi-Fi settings","Wi-Fi off karke on karo aur sahi network se reconnect karo."],
+    ["Second network","Doosre trusted network par phone test karo, taaki phone aur router ki problem alag kar sako."]
+  ],
+  "tablet_touch": [
+    ["Touchscreen","Accessories hatao aur screen ko dry microfiber cloth se saaf karo."],
+    ["Restart control","Exact model ki guide se tablet restart karo."],
+    ["Touch zones","Do apps mein screen ke alag areas test karo. Jo hissa baar baar respond nahi karta, use note karo."]
+  ],
+  "laptop_display": [
+    ["Brightness keys","Power lights check karo aur screen ki brightness badhao."],
+    ["Display cable","External monitor aur dock disconnect karo. Ab laptop ki screen dobara check karo."],
+    ["External monitor","Agar support hai toh external monitor lagao. Startup screen kis display par dikhti hai, note karo."]
+  ],
+  "laptop_charge": [
+    ["Charging port","Adapter aur port mein damage dekho. Battery phooli ho toh ruk jao."],
+    ["Power adapter","Approved adapter seedha working socket aur laptop mein lagao."],
+    ["Charge limit","Manufacturer ki utility mein battery status aur charging limit check karo."]
+  ],
+  "desktop_start": [
+    ["Power lights","PC aur monitor ki power lights check karo."],
+    ["Monitor input","Video cable se match karta monitor input select karo."],
+    ["Video cable","Ek baar mein ek working cable ya monitor test karo. Startup lights ya beep ka pattern note karo."]
+  ],
+  "display_signal": [
+    ["Display menu","Display ka apna menu kholo aur image check karo."],
+    ["Video input","Sahi input chuno aur video cable reconnect karo."],
+    ["Video source","Ek baar mein ek cheez badal kar working source aur cable test karo."]
+  ],
+  "printer_queue": [
+    ["Paper tray","Printer ka display, paper aur covers check karo."],
+    ["Print queue","Print queue mein sahi printer aur online status dekho."],
+    ["Test page","Built-in test page print karo. Agar print ho toh sending device ki connection aur queue check karo."]
+  ],
+  "router_network": [
+    ["Connected devices","Dekho internet ek device par jaata hai ya sab par."],
+    ["WAN port","External WAN cable aur internet light dekho."],
+    ["Router status","Status page par WAN connection dekho. Provider ko batane se pehle outages note karo."]
+  ],
+  "headphones_audio": [
+    ["Audio balance","Output, volume aur left right balance check karo."],
+    ["Audio connection","Plug reconnect karo ya wireless headphones ko pair karo."],
+    ["Second source","Doosre audio source par dono sides test karo."]
+  ],
+  "speaker_audio": [
+    ["Volume controls","Source aur speaker ki power, mute aur volume dekho."],
+    ["Audio input","Sahi input chuno aur cable ya Bluetooth reconnect karo."],
+    ["Second source","Doosre source se ek working audio track chalao."]
+  ],
+  "keyboard_input": [
+    ["Affected keys","Plain text editor mein keys test karo."],
+    ["USB or pairing","Computer se direct connect karo ya battery aur pairing check karo."],
+    ["Second device","Doosre compatible device par test karo aur faulty keys note karo."]
+  ],
+  "mouse_input": [
+    ["Optical sensor","Sensor window dekho aur mouse ko saaf matte surface par test karo."],
+    ["USB receiver","Receiver ya USB cable direct lagao. Battery check karo."],
+    ["Second computer","Doosre computer par mouse test karo."]
+  ],
+  "watch_sync": [
+    ["Watch battery","Watch charged aur paired phone ke paas rakho."],
+    ["Bluetooth","Bluetooth on karo aur companion app ki permissions dekho."],
+    ["Sync status","Manual sync chalao aur last successful sync ka time dekho."]
+  ],
+  "console_video": [
+    ["Power lights","Console aur display ki power check karo."],
+    ["HDMI input","Console seedha sahi HDMI input se connect karo."],
+    ["Video cable","Doosri compatible cable ya display try karo aur errors note karo."]
+  ],
+  "controller_pair": [
+    ["Battery level","Charge aur host compatibility dekho."],
+    ["Pairing control","Host ke paas manufacturer ka pairing sequence use karo."],
+    ["Data cable","Agar supported hai toh data cable se buttons test karo."]
+  ],
+  "camera_image": [
+    ["Lens cover","Lens cover ya privacy shutter kholo aur mode check karo."],
+    ["Camera access","Webcam ke liye doosre camera apps band karke permission dekho. Standalone camera mein preview check karo."],
+    ["Saved image","Saved test photo ya doosri compatible app mein image dekho."]
+  ],
+  "storage_missing": [
+    ["Drive enclosure","Drive click kare ya data bahut important ho toh disconnect karo aur data recovery expert se baat karo."],
+    ["Data cable","External drive ki data cable check karo aur direct compatible port try karo."],
+    ["Disk utility","Disk utility mein drive dekho. Partitions mat badlo aur format mat karo."]
+  ],
+  "powerbank_output": [
+    ["Battery casing","Swelling, heat ya damage ho toh power bank use karna rok do."],
+    ["Output port","Charge light dekho aur labelled output port use karo."],
+    ["Charging cable","Compatible cable aur doosra device ek ek karke try karo."]
+  ],
+  "remote_input": [
+    ["Battery contacts","Battery ki direction dekho. Replaceable ho toh matching fresh set lagao."],
+    ["Receiver","Receiver ka raasta clear karo ya wireless pairing check karo."],
+    ["Device buttons","Device ke apne buttons se test karo."]
+  ],
+  "fan_airflow": [
+    ["Front grille","Fan off aur unplug karke bahar ki grille dekho."],
+    ["Air vents","Vents mein blockage dekho. Guard ke andar haath mat daalo."],
+    ["Speed control","Guard laga ho tabhi speed test karo. Grinding ki awaaz ya jalne ki smell par ruk jao."]
+  ],
+  "vacuum_suction": [
+    ["Power switch","User parts check karne se pehle vacuum off karke power disconnect karo."],
+    ["Hose and filter","Bin khaali karo. Manual se hose aur filter check karo."],
+    ["Filter cover","Dry filters aur covers lagao, phir normal setting par suction test karo."]
+  ],
+  "appliance_alert": [
+    ["Model label","Model label padho aur poora error code likho."],
+    ["Door and controls","Door, selected mode aur control lock manual se check karo."],
+    ["Error display","Manual mein error code ke user checks dekho. Covers aur internal electrical parts band rakho."]
+  ],
+  "general_check": [
+    ["Model label","Model number padho aur problem ya error code note karo."],
+    ["External connections","Exact model ki guide mein normal controls aur external connections check karo."],
+    ["Test result","Safe ho toh operation ek baar repeat karo. Problem rahe toh service ke liye result note karo."]
+  ],
+  "device_usb_hub": [
+    ["Computer port","Ek accessory seedha computer mein test karo."],
+    ["Hub cable","Wahi accessory hub ke supplied cable se reconnect karo."],
+    ["Power adapter","Ek ek accessory lagao aur hub ka adapter requirement check karo."]
+  ],
+  "device_docking_station": [
+    ["Host port","Host port aur dock ka video support dekho."],
+    ["Display input","Ek display lagao aur matching input chuno."],
+    ["Host cable","Supplied cable try karo. Direct display connection se compare karo."]
+  ],
+  "device_usb_charger": [
+    ["Output label","Output ratings device manual se match karo."],
+    ["Cable","Tested compatible charging cable se ek output test karo."],
+    ["Charge light","Baaki devices hata kar charge indicator compare karo."]
+  ],
+  "device_wireless_charger": [
+    ["Charging pad","Device aur pad ke beech metal accessories hatao."],
+    ["Pad centre","Device centre mein rakho aur charge light dekho."],
+    ["Adapter","Recommended adapter se pad test karo."]
+  ],
+  "device_card_reader": [
+    ["Card label","Card format aur capacity ka support dekho."],
+    ["Card slot","Card dobara lagao aur reader direct connect karo."],
+    ["Second card","Doosra readable card try karo. Original format mat karo."]
+  ],
+  "device_optical_drive": [
+    ["Disc format","Drive ka disc format support dekho."],
+    ["Disc surface","Saaf working commercial disc try karo."],
+    ["Drive cables","External drive ke supplied power aur data cables lagao."]
+  ],
+  "device_drawing_tablet": [
+    ["Tablet utility","Utility mein pen aur tablet connection dekho."],
+    ["Display mapping","Tablet area ko sahi display se map karo."],
+    ["Calibration","Supported calibration chalao aur test line banao."]
+  ],
+  "device_stylus": [
+    ["Screen model","Pen aur screen compatibility check karo."],
+    ["Pen tip","Tip ki fitting aur powered pen ka charge dekho."],
+    ["Notes app","Manufacturer ki notes app mein pen test karo."]
+  ],
+  "device_barcode_scanner": [
+    ["Barcode","Supported type ka clear barcode lo."],
+    ["Input field","Empty text field select karo aur connection mode dekho."],
+    ["Scan result","Beep ko field ke result se compare karo."]
+  ],
+  "device_document_scanner": [
+    ["Scan bed","Blank sheet scan karke marks dekho."],
+    ["Scanner glass","Accessible glass ko manual ke mutabik saaf karo."],
+    ["Paper feeder","Agar dono hain toh feeder aur flatbed results compare karo."]
+  ],
+  "device_label_printer": [
+    ["Label roll","Roll type aur print side dekho."],
+    ["Label size","Settings mein label size sahi chuno."],
+    ["Feed calibration","Feed calibrate karke test label nikalo."]
+  ],
+  "device_receipt_printer": [
+    ["Paper roll","Compatible thermal paper ki side print head ki taraf rakho."],
+    ["Paper cover","Cover band karke self test chalao."],
+    ["Printer settings","Test print ho toh register mein selected printer dekho."]
+  ],
+  "device_3d_printer": [
+    ["Build plate","Plate thandi hone par residue dekho."],
+    ["Bed levelling","Manual se removable plate clean karke levelling chalao."],
+    ["First layer","Manufacturer ke test print aur material profile se first layer compare karo."]
+  ],
+  "device_shredder": [
+    ["Power plug","Bin khaali karne se pehle off karke unplug karo."],
+    ["Waste bin","Bin ki fitting dekho aur manual ke hisaab se thanda hone do."],
+    ["Reverse control","Manual se reverse control use karo. Haath slot se door rakho."]
+  ],
+  "device_laminator": [
+    ["Pouch","Supported pouch thickness dekho."],
+    ["Ready light","Sahi setting chuno aur ready light ka wait karo."],
+    ["Feed slot","Scrap paper ke saath naya pouch try karo. Manual kahe toh sealed edge pehle daalo."]
+  ],
+  "device_ups": [
+    ["Alarm panel","Alarm code aur load padho."],
+    ["Load rating","Connected equipment ko rated capacity se compare karo."],
+    ["Self-test","Manufacturer ka status ya self test chala kar result likho."]
+  ],
+  "device_network_switch": [
+    ["Link lights","Device aur switch port ki link lights dekho."],
+    ["Ethernet cable","Working network cable try karo."],
+    ["Switch port","Wahi device working port mein laga kar lights compare karo."]
+  ],
+  "device_wi_fi_extender": [
+    ["Signal light","Extender ka signal indicator dekho."],
+    ["Router distance","Router ke paas laakar ek device reconnect karo."],
+    ["Network range","Router aur extender ke paas connection compare karo."]
+  ],
+  "device_mesh_wi_fi_node": [
+    ["Mesh app","App mein offline node pehchano."],
+    ["Node power","Power check karke working node ki range mein lao."],
+    ["Link status","Wapas rakhne se pehle backhaul light dekho."]
+  ],
+  "device_powerline_adapter": [
+    ["Link lights","Dono adapters ki lights dekho."],
+    ["Wall sockets","Manual ke hisaab se paas ke rooms ke wall sockets par test karo."],
+    ["Ethernet port","Link banne ke baad client ki Ethernet cable dekho."]
+  ],
+  "device_mobile_hotspot": [
+    ["SIM status","Signal, data balance aur SIM status dekho."],
+    ["Nearby device","Paas ke device par internet check karo."],
+    ["Signal level","Doosri location par cellular status compare karo."]
+  ],
+  "device_nas": [
+    ["Status lights","Network aur storage alerts dekho."],
+    ["Router clients","Router list se local address try karo."],
+    ["Disk status","Share permissions aur disk status dekho. Array initialise ya rebuild mat karo."]
+  ],
+  "device_bluetooth_adapter": [
+    ["Mode switch","Transmit ya receive mode sahi chuno."],
+    ["Pairing button","Sirf required accessory ko paas mein pairing mode par rakho."],
+    ["Second device","Doosre supported device se test karo."]
+  ],
+  "device_streaming_player": [
+    ["HDMI input","Player wala HDMI input chuno."],
+    ["Power adapter","Recommended adapter lagao aur startup screen dekho."],
+    ["HDMI port","Doosra HDMI port try karke display aur network issue alag karo."]
+  ],
+  "device_set_top_box": [
+    ["Box menu","Box ka menu screen par dekho."],
+    ["Signal cables","Accessible signal aur HDMI connections dekho."],
+    ["Signal status","Signal screen se channel ya error code note karo."]
+  ],
+  "device_e_reader": [
+    ["Airplane mode","Airplane mode ka status dekho."],
+    ["Library sync","Working network par library sync karo."],
+    ["Download status","Account aur ek book ka download status dekho."]
+  ],
+  "device_vr_headset": [
+    ["Tracking cameras","Room ki light dekho aur tracking cameras uncover karo."],
+    ["Play boundary","Area clear karke supported boundary setup chalao."],
+    ["Home screen","App kholne se pehle home environment test karo."]
+  ],
+  "device_racing_wheel": [
+    ["Wheel mount","Wheel secure karo. Calibration ke waqt haath door rakho."],
+    ["Mode switch","Console ya PC mode sahi chuno."],
+    ["Steering axis","Game badalne se pehle utility mein steering axis dekho."]
+  ],
+  "device_flight_joystick": [
+    ["Stick base","Stable surface par rakh kar controls chhod do."],
+    ["Axis settings","Host settings mein raw axes dekho."],
+    ["Calibration","Supported calibration ko game ki dead zone setting se compare karo."]
+  ],
+  "device_capture_card": [
+    ["Video input","Supported unprotected signal input mein do."],
+    ["Capture settings","Software mein capture device aur supported resolution chuno."],
+    ["Direct display","Source seedha display mein test karo."]
+  ],
+  "device_media_disc_player": [
+    ["Disc surface","Disc ka format aur surface dekho."],
+    ["Test disc","Working supported disc try karo."],
+    ["Error display","Menu mein region ya read error dekho."]
+  ],
+  "device_av_receiver": [
+    ["Source menu","Source aur speaker layout dekho."],
+    ["Channel test","Low volume par built-in channel test karo."],
+    ["Speaker terminal","Unit off karke affected channel ki external connection dekho."]
+  ],
+  "device_microphone": [
+    ["Mute button","Mute aur recording input dekho."],
+    ["Input meter","Normal awaaz mein bolte hue meter dekho."],
+    ["Test recording","Doosri app mein short recording banao."]
+  ],
+  "device_audio_interface": [
+    ["Recording input","Recording device mein interface chuno."],
+    ["Track routing","Input ko track se jodo aur recording enable karo."],
+    ["Output monitor","Short recording banakar selected output par suno."]
+  ],
+  "device_audio_mixer": [
+    ["Channel meter","Known source se input meter dekho."],
+    ["Channel fader","Low volume par mute, fader aur main bus routing dekho."],
+    ["Output meter","Channel monitoring aur main output meter compare karo."]
+  ],
+  "device_midi_keyboard": [
+    ["MIDI input","App ki MIDI list mein controller chuno."],
+    ["Instrument track","Software instrument load karke input monitoring on karo."],
+    ["Activity meter","Audio se pehle MIDI activity dekho."]
+  ],
+  "device_digital_piano": [
+    ["Volume control","Volume aur headphone connection dekho."],
+    ["Voice settings","Built-in voice chuno aur local control dekho."],
+    ["Demo playback","Demo playback aur keys ka sound compare karo."]
+  ],
+  "device_guitar_amplifier": [
+    ["Channel control","Low volume se shuru karo aur input aur channel dekho."],
+    ["Instrument cable","Working instrument cable try karo."],
+    ["Second instrument","Doosra instrument try karo. Amplifier ka case band rakho."]
+  ],
+  "device_effects_pedal": [
+    ["Input and output","Input aur output ki direction dekho."],
+    ["Power rating","Specified voltage aur polarity ka adapter ya supported battery use karo."],
+    ["Bypass switch","Ek pedal laga kar bypass aur active sound compare karo."]
+  ],
+  "device_turntable": [
+    ["Speed dial","Record label se speed match karo."],
+    ["Turntable base","Unit level surface par rakho."],
+    ["Speed test","Manufacturer ka speed check karo. Dekho sab records par issue hai ya nahi."]
+  ],
+  "device_fm_radio": [
+    ["Tuning dial","Sahi band par local station tune karo."],
+    ["Antenna","Accessible antenna adjust karo aur electronics se door jao."],
+    ["Second station","Doosre station ka reception compare karo."]
+  ],
+  "device_voice_recorder": [
+    ["Memory card","Free space aur supported card format dekho."],
+    ["Recording mode","Duration limit aur voice activation dekho."],
+    ["Internal storage","Support ho toh internal storage par short recording karo."]
+  ],
+  "device_photo_printer": [
+    ["Media pack","Media pack aur ribbon compatibility dekho."],
+    ["Paper orientation","Indicated direction mein media lagao."],
+    ["Sample print","Printer ka sample print nikaal kar app se compare karo."]
+  ],
+  "device_action_camera": [
+    ["Card speed","Recording mode ke liye card speed aur capacity dekho."],
+    ["Resolution","Camera thanda hone do aur lower supported resolution try karo."],
+    ["Second card","Footage backup ke baad doosra working supported card try karo."]
+  ],
+  "device_dash_camera": [
+    ["Storage space","Gaadi park karke space aur locked clips dekho."],
+    ["Memory card","Zaroori clips ka backup lo aur card type check karo."],
+    ["Playback","Gaadi khadi rakh kar short recording aur playback test karo."]
+  ],
+  "device_video_doorbell": [
+    ["Live view","App mein live view aur power status dekho."],
+    ["Motion zones","Motion zones, notification schedule aur phone permissions dekho."],
+    ["Bell button","Button alert aur motion alert compare karo."]
+  ],
+  "device_baby_monitor": [
+    ["Power indicators","Dono units ki power lights dekho."],
+    ["Pairing control","Units paas laakar pair karo."],
+    ["Monitor link","Bharosa karne se pehle actual jagah par link test karo."]
+  ],
+  "device_photo_frame": [
+    ["Album source","Album ya storage source dekho."],
+    ["Test image","Supported size ki chhoti JPEG try karo."],
+    ["Transfer status","Connected frame ka transfer status app mein dekho."]
+  ],
+  "device_camera_gimbal": [
+    ["Payload mount","Power off karke weight compatibility dekho."],
+    ["Transport locks","Manual se balance karo aur transport locks release karo."],
+    ["Moving axes","Axes clear rakhkar level surface par calibration chalao."]
+  ],
+  "device_smart_bulb": [
+    ["Wall switch","Normal wall switch on hai ya nahi dekho."],
+    ["Hub connection","App mein hub ya Wi-Fi connection dekho."],
+    ["Bulb control","App se on off karke same network ke doosre bulb se compare karo."]
+  ],
+  "device_smart_plug": [
+    ["Status light","Plug ki light aur network status dekho."],
+    ["Power button","Compatible low power lamp se physical button test karo."],
+    ["App schedule","Manual control ko app schedule aur time zone se compare karo."]
+  ],
+  "device_smart_light_strip": [
+    ["Brightness","App mein brightness aur segments dekho."],
+    ["Plug connectors","Power disconnect karke accessible plug connectors dekho."],
+    ["Colour test","Original matched controller aur supply se single colour test karo."]
+  ],
+  "device_smart_hub": [
+    ["Network link","Hub power aur network link dekho."],
+    ["Accessories","Dekho ek accessory affected hai ya sab."],
+    ["Nearby device","Pairing badalne se pehle paas ki powered accessory test karo."]
+  ],
+  "device_smart_display": [
+    ["Brightness","Brightness aur night mode dekho."],
+    ["Wake control","Normal wake control use karo."],
+    ["Home screen","Home screen aur affected app compare karo."]
+  ],
+  "device_smart_speaker": [
+    ["Microphone light","Microphone mute light dekho."],
+    ["Network status","App mein speaker network status dekho."],
+    ["Playback","Simple voice command se pehle app se playback test karo."]
+  ],
+  "device_weather_station": [
+    ["Sensor battery","Sensor batteries aur channel dekho."],
+    ["Receiver","Test ke liye sensor receiver ke paas rakho."],
+    ["Update timer","Baahar rakhne se pehle manual mein diya update time wait karo."]
+  ],
+  "device_robot_vacuum": [
+    ["Dock approach","Dock ke paas ka raasta clear karo."],
+    ["Charge contacts","Power off karke accessible charging contacts manual se clean karo."],
+    ["Dock indicator","Paas se docking test chalao aur charging light dekho."]
+  ],
+  "device_air_purifier": [
+    ["Filter alert","Fan mode aur filter alert dekho."],
+    ["Filter","Plug nikaal kar user replaceable filter aur packaging dekho."],
+    ["Air outlet","Cover lagao aur manual fan mode mein airflow compare karo."]
+  ],
+  "device_humidifier": [
+    ["Water level","Tank level aur humidity target dekho."],
+    ["Water tank","Unplug karke removable tank manual se dobara lagao."],
+    ["Low-water light","Normal position mein chala kar low water light dekho."]
+  ],
+  "device_dehumidifier": [
+    ["Humidity display","Room reading ko humidity target se compare karo."],
+    ["Drain hose","Tank ki fitting aur drain hose selection dekho."],
+    ["Status light","Normal startup delay ke baad status light dekho."]
+  ],
+  "device_air_conditioner": [
+    ["Mode and timer","Cool mode, temperature aur timer dekho."],
+    ["Air filter","Intake aur outlet ki clearance aur user cleanable filter dekho."],
+    ["Fault code","Manual ka startup time wait karke fault code likho."]
+  ],
+  "device_refrigerator": [
+    ["Door clearance","Door ke raaste se packets hatao."],
+    ["Door seal","Accessible seal dekho aur sab compartments band karo."],
+    ["Control panel","Door ya temperature alert dekho aur service guidance follow karo."]
+  ],
+  "device_washing_machine": [
+    ["Cycle controls","Cycle, delay timer aur control lock dekho."],
+    ["Door latch","Door normally band karke display dekho."],
+    ["Error code","Code ke liye manual dekho. Locked door force mat karo."]
+  ],
+  "device_clothes_dryer": [
+    ["Load size","Fabric instructions se cycle aur load match karo."],
+    ["Lint filter","Unit off karke removable lint filter manual se clean karo."],
+    ["Airflow alert","Agli cycle se pehle tank ya airflow alert dekho."]
+  ],
+  "device_dishwasher": [
+    ["Wash controls","Delay start aur wash program dekho."],
+    ["Racks and door","Racks andar karo aur door normally band karo."],
+    ["Fault code","Water ya latch code ke liye manual follow karo."]
+  ],
+  "device_microwave_oven": [
+    ["Control lock","Control lock aur timer only mode dekho."],
+    ["Door latch","Door ke paas blockage dekho. Door ya latch damaged ho toh use rok do."],
+    ["Error display","Service ke liye code likho. Enclosure band rakho."]
+  ],
+  "device_air_fryer": [
+    ["Timer","Cooking program aur timer dekho."],
+    ["Basket","Unit thandi ho toh manual se basket poori lagao."],
+    ["Display","Basket ya overheat message check karo."]
+  ],
+  "device_rice_cooker": [
+    ["Mode selector","Keep warm ki jagah cook mode check karo."],
+    ["Inner bowl","Cool aur unplugged unit mein sahi bowl flat baitha hai ya nahi dekho."],
+    ["Fill line","Fill markings follow karo aur fault code likho."]
+  ],
+  "device_coffee_maker": [
+    ["Tank level","Tank level aur serving size dekho."],
+    ["Removable tank","Thanda hone par tank aur grounds container dobara lagao."],
+    ["Rinse cycle","Indicator kahe toh supported rinse ya cleaning cycle chalao."]
+  ],
+  "device_electric_kettle": [
+    ["Fill level","Temperature aur allowed fill range dekho."],
+    ["Dry base","Cool aur unplugged kettle ki original dry base par fitting dekho."],
+    ["Scale deposits","Scale dikhe toh manual ki descaling routine follow karo."]
+  ],
+  "device_blender": [
+    ["Jar and lid","Power disconnect karke jar aur lid ki fitting dekho."],
+    ["Fill line","Maximum fill line dekho aur motor thandi hone do."],
+    ["Safety lock","Sirf guards aur interlocks sahi lage hon tab retry karo."]
+  ],
+  "device_food_processor": [
+    ["Power plug","Bowl ya attachment chhoone se pehle unplug karo."],
+    ["Bowl cover","Supported attachment lagao aur manual se bowl aur cover secure karo."],
+    ["Speed setting","Speed aur load guide dekho. Guards laga kar hi restart karo."]
+  ],
+  "device_water_dispenser": [
+    ["Dispensing lock","Water supply aur dispensing lock dekho."],
+    ["Water outlets","Dekho ek outlet affected hai ya sab."],
+    ["Leak check","External leak dikhe toh service arrange karo."]
+  ],
+  "device_sewing_machine": [
+    ["Power switch","Needle ya thread path chhoone se pehle off karo."],
+    ["Thread path","Model diagram se upper thread aur bobbin dobara lagao."],
+    ["Stitch selector","Scrap fabric par recommended needle aur stitch test karo."]
+  ],
+  "device_hair_dryer": [
+    ["Power cord","Switch off karke unplug karo aur thanda hone do."],
+    ["Intake filter","External intake dekho. Manual se sirf removable filter clean karo."],
+    ["Cord damage","Cord damaged ho ya dobara cut off ho toh use rok do."]
+  ],
+  "device_electric_shaver": [
+    ["Shaver head","User removable head nikaalne se pehle off karo."],
+    ["Head fitting","Head clean karke sahi direction mein lagao."],
+    ["Charger","Supported supply se charge karo aur bina load operation dekho."]
+  ],
+  "device_electric_toothbrush": [
+    ["Charging base","Manual se handle aur base dry karo."],
+    ["Handle seat","Handle ki fitting dekho aur matching charger lagao."],
+    ["Charge light","Specified time charge karke light aur normal power button test karo."]
+  ],
+  "device_kitchen_scale": [
+    ["Scale base","Firm level surface par scale rakho."],
+    ["Tare button","Load hata kar zero ya tare dabao."],
+    ["Weight display","Rated range mein wahi object baar baar tol kar readings compare karo."]
+  ],
+  "device_alarm_clock": [
+    ["Alarm time","Time, AM PM aur weekday schedule dekho."],
+    ["Volume control","Alarm volume aur sound source dekho."],
+    ["Alarm indicator","Short test alarm set karke enabled light dekho."]
+  ],
+  "device_calculator": [
+    ["Display mode","Degree ya radian mode aur number format dekho."],
+    ["Keypad","Ek simple known calculation repeat karo."],
+    ["Mode settings","Saved settings badalne se pehle manual se mode match karo."]
+  ],
+  "device_digital_multimeter": [
+    ["Test leads","Meter check karne se pehle sab leads circuits se disconnect karo."],
+    ["Display","Normal power aur display controls dekho."],
+    ["Battery","User replaceable battery ke liye manual follow karo ya service lo."]
+  ],
+  "device_portable_power_station": [
+    ["Load display","Charge, load aur fault light dekho."],
+    ["Output bank","Selected output aur device rating dekho."],
+    ["Load connection","Load disconnect karke normal recovery instructions follow karo."]
+  ],
+  "device_charging_case": [
+    ["Case indicator","Supported cable se case ki charging light dekho."],
+    ["Contact pins","Blockage hatao aur accessible contacts manual se clean karo."],
+    ["Earbud seats","Ek ek earbud laga kar charge lights compare karo."]
+  ],
+  "device_smart_tracker": [
+    ["Battery status","App mein battery aur phone permissions dekho."],
+    ["Sound test","Paired phone ke paas find sound test karo."],
+    ["Last seen","Reconnect hone par last seen time compare karo."]
+  ],
+  "device_desk_lamp": [
+    ["Brightness","Power aur brightness controls dekho."],
+    ["Power cord","External cord aur adapter mein damage dekho."],
+    ["Bulb","User replaceable bulb ho toh off karke cool hone do, phir manual follow karo."]
+  ],
+  "device_car_audio_receiver": [
+    ["Parking","Receiver settings badalne se pehle park karo."],
+    ["Media audio","Bluetooth audio chuno aur phone par media audio on dekho."],
+    ["Radio source","Radio se test karke pairing aur speaker issue alag karo."]
+  ],
+  "device_gps_navigator": [
+    ["Location setting","Location reception on dekho."],
+    ["Sky view","Gaadi park karke khuli jagah mein test karo."],
+    ["Satellite status","Navigation se pehle time aur satellite status dekho."]
+  ],
+  "device_intercom": [
+    ["Mute button","Dono stations ka mute aur call volume dekho."],
+    ["Call control","Dono stations se baari baari test call karo."],
+    ["Audio path","Installer ke liye faulty mic ya speaker path note karo."]
+  ],
+  "device_cordless_phone": [
+    ["Base power","Handset charge aur base power dekho."],
+    ["Handset range","Handset base ke paas lao."],
+    ["Registration","Handset menu mein registration status dekho."]
+  ],
+  "device_conference_speakerphone": [
+    ["Audio selection","Meeting mein mic aur speaker dono ke liye speakerphone chuno."],
+    ["Mute light","Hardware light aur meeting mute dekho."],
+    ["Audio test","App ke audio test se dono directions check karo."]
+  ],
+  "device_presentation_clicker": [
+    ["Receiver","Receiver connection ya pairing dekho."],
+    ["Slideshow","Presentation select karke slideshow start karo."],
+    ["Next button","Clicker ko keyboard ke next slide command se compare karo."]
+  ],
+  "device_hdmi_switch": [
+    ["Port labels","Input aur output labels dekho."],
+    ["Input selector","Ek connected source manually chuno."],
+    ["Direct cable","Switch reconnect karne se pehle source seedha display se test karo."]
+  ],
+  "device_hdmi_splitter": [
+    ["Display cables","Source ko har display se seedha test karo."],
+    ["Resolution","Sab screens par supported resolution chuno."],
+    ["Output ports","Ek ek output reconnect karke cables compare karo."]
+  ],
+  "device_usb_ethernet_adapter": [
+    ["USB port","Adapter seedha supported USB port mein lagao."],
+    ["Network interface","System mein network interface dekho."],
+    ["Link light","Working Ethernet cable laga kar link light compare karo."]
+  ],
+  "device_webcam": [
+    ["Privacy shutter","Shutter kholo aur app mein webcam chuno."],
+    ["Camera permission","Doosri camera apps band karke permission dekho."],
+    ["Camera preview","System camera app mein webcam test karo."]
+  ],
+  "device_projector": [
+    ["Lens distance","Projector supported distance mein rakho."],
+    ["Focus control","Built-in menu se focus adjust karo."],
+    ["Input resolution","Menu ko external input se compare karo aur source resolution dekho."]
+  ],
+  "device_soundbar": [
+    ["Audio input","Soundbar input aur TV audio output match karo."],
+    ["Audio port","Cable ko labelled audio return ya optical port par check karo."],
+    ["Second source","Low volume par doosra supported source try karo."]
+  ],
+  "device_portable_media_player": [
+    ["Storage","Supported formats aur free space dekho."],
+    ["Music folder","Ek compatible track manual ke music folder mein transfer karo."],
+    ["Library update","Normally eject karo aur available ho toh library update chalao."]
+  ],
+  "device_smart_thermostat": [
+    ["Schedule","Time, day aur active schedule dekho."],
+    ["Hold setting","Manual hold ya away mode dekho."],
+    ["Setpoint","Unit khole bina setpoint ko next schedule se compare karo."]
+  ],
+  "device_irrigation_controller": [
+    ["Watering schedule","Clock, watering days aur program dekho."],
+    ["Rain delay","Rain delay ya sensor pause dekho."],
+    ["Zone status","Manual se zone status kholo aur valve fault note karo."]
+  ],
+  "device_pet_feeder": [
+    ["Meal timer","Time, meal schedule aur portion dekho."],
+    ["Food path","Power disconnect karke removable parts mein blockage dekho."],
+    ["Feed button","Parts lagao aur schedule par bharosa karne se pehle manual feed dekho."]
+  ],
+  "device_aquarium_filter": [
+    ["Power supply","Paani ya filter chhoone se pehle power disconnect karo."],
+    ["Intake","Manual se intake aur removable media dekho."],
+    ["Flow outlet","Manual se refit aur prime karke hi power do, phir flow dekho."]
+  ],
+  "device_digital_photo_scanner": [
+    ["Film setting","Sahi film ya original type chuno."],
+    ["Film holder","Holder diagram ke hisaab se original lagao."],
+    ["Colour preview","Automatic colour correction off karke preview compare karo."]
+  ],
+  "device_fingerprint_reader": [
+    ["Device list","System mein reader listed hai ya nahi dekho."],
+    ["USB port","Supported USB port mein seedha reconnect karo."],
+    ["Sign-in settings","Doosra login option rakh kar enrollment settings mein recognition test karo."]
+  ],
+  "device_thermal_camera": [
+    ["Lens cover","Lens cover hatao aur palette dekho."],
+    ["Auto range","Auto range par alag temperature ki do normal cheezein compare karo."],
+    ["Calibration","Supported calibration chalao aur saved image dekho."]
+  ],
+  "device_portable_monitor": [
+    ["Video port","Selected port ka video support dekho."],
+    ["Video cable","Compatible video cable aur specified supply lagao."],
+    ["Input source","Sahi input chuno aur supported source se test karo."]
+  ],
+  "device_electronic_drum_kit": [
+    ["Pad volume","Module mein kit aur pad volume dekho."],
+    ["Trigger cable","Module off karke affected cable dobara lagao."],
+    ["Input meter","Dheere baja kar working pad se meter compare karo."]
+  ],
+  "device_document_camera": [
+    ["Focus distance","Printed page ko specified distance par rakho."],
+    ["Focus control","Light check karke normal focus use karo."],
+    ["Projection","Captured photo ko live projection se compare karo."]
+  ],
+  "device_network_audio_streamer": [
+    ["Network","Phone aur player ka trusted network same dekho."],
+    ["Streaming mode","Player ka streaming mode dekho."],
+    ["Playback","Local playback aur doosri supported app compare karo."]
+  ],
+  "device_dvd_recorder": [
+    ["Timer","Clock, free space aur timer dekho."],
+    ["Schedule","Overlapping recordings ya channel schedule changes dekho."],
+    ["Playback","Short manual recording bana kar chalao."]
+  ],
+  "device_handheld_game_console": [
+    ["Controls","System menu mein controls test karo."],
+    ["Input profile","Game ka button layout aur profile dekho."],
+    ["Input test","Calibration badalne se pehle built-in input test chalao."]
+  ],
+  "device_portable_label_maker": [
+    ["Tape cassette","Compatible cassette aur remaining tape dekho."],
+    ["Cassette seat","Power off karke diagram se cassette dobara lagao."],
+    ["Feed button","Feed button se short label test karo."]
+  ],
+  "device_smart_button": [
+    ["Hub connection","Battery aur hub connection dekho."],
+    ["Event log","Button daba kar app event log dekho."],
+    ["Scene settings","Event dikhe toh assigned scene aur target device dekho."]
+  ],
+  "device_door_sensor": [
+    ["Battery status","Hub mein battery aur last update dekho."],
+    ["Sensor magnet","Installation guide se sensor aur magnet ka gap aur alignment dekho."],
+    ["Door status","Status dekhte hue door ek baar kholo aur band karo."]
+  ],
+  "device_motion_sensor": [
+    ["Detection timer","Sensor status aur detection timeout dekho."],
+    ["Sensing area","Hub log dekhte hue sensing area mein chalo."],
+    ["Automation rules","Motion record ho toh automation ka time aur occupancy rules dekho."]
+  ],
+  "device_water_leak_sensor": [
+    ["Battery status","Battery aur last communication time dekho."],
+    ["Hub range","Sensor thodi der ke liye hub ke paas lao."],
+    ["Test button","Wapas rakhne se pehle manual wala test karo."]
+  ],
+  "device_bike_computer": [
+    ["Speed source","Dekho speed GPS se hai ya wheel sensor se."],
+    ["Wheel sensor","External sensor ki pairing aur battery dekho."],
+    ["Speed display","Ruk kar settings dekho, phir safe short test mein speed compare karo."]
+  ],
+  "device_digital_camera_flash": [
+    ["Ready light","Ready light aur supported battery set dekho."],
+    ["Flash mount","Camera aur flash off karke compatible mount mein lagao."],
+    ["Test button","Chehron se door test button use karo aur flash mode dekho."]
+  ],
+  "device_portable_dvd_player": [
+    ["Screen settings","Charge, brightness aur display mode dekho."],
+    ["Player menu","Menu khol kar built-in screen test karo."],
+    ["Disc tray","Menu dikhe toh working supported disc try karo."]
+  ],
+  "device_thermal_laminating_press": [
+    ["Temperature unit","Display par Celsius ya Fahrenheit check karo."],
+    ["Preset","Preset ko material instructions se match karo."],
+    ["Sensor fault","Panel mein sensor fault dekho. Reading unstable ho toh use rok do."]
+  ]
+}

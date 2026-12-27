@@ -2,6 +2,17 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const { catalog, matchingGuides, deviceFamilies } = require('../dist/catalog');
 const { extendedGuides } = require('../dist/extendedGuides');
+const guidance = require('../../frontend/src/utils/stepGuidance.json');
+
+test('each guide step has a matching visual label and Hinglish narration', () => {
+  for (const [id, guide] of Object.entries(catalog)) {
+    assert.equal(guidance[id]?.length, guide.steps.length, id);
+    for (const step of guide.steps) {
+      const [label, narration] = guidance[id][step.stepIndex - 1];
+      assert.ok(label?.trim() && narration?.trim() && narration !== step.stepTitle, id);
+    }
+  }
+});
 
 test('every added family and scan alias selects its own complete checklist', () => {
   assert.equal(new Set(deviceFamilies).size, deviceFamilies.length);
